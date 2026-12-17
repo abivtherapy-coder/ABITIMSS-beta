@@ -20,16 +20,40 @@
   if (video) {
     // Solo cambiar si aún no es el intro de diciembre: reasignar el mismo src
     // recarga el video y puede pausarlo justo cuando empieza a hablar.
-    if (!video.src.endsWith('assets/abitimss-intro-bienvenida-diciembre.mp4')) {
-      video.src = (window.ABITIMSS_DIC||{}).video || 'assets/abitimss-intro-bienvenida-diciembre.mp4';
+    if ((window.ABITIMSS_DIC||{}).video && !video.src.startsWith('data:')) {
+      video.src = window.ABITIMSS_DIC.video;
+      video.load();
     }
     video.poster = (window.ABITIMSS_DIC||{}).final || 'assets/abitimss-intro-final-diciembre.jpg';
   }
   const poster = document.getElementById('intro-poster');
-  if (poster && !poster.src.endsWith('assets/abitimss-intro-final-diciembre.jpg')) {
-    poster.src = (window.ABITIMSS_DIC||{}).final || 'assets/abitimss-intro-final-diciembre.jpg';
-  }
+  if (poster && (window.ABITIMSS_DIC||{}).final) poster.src = window.ABITIMSS_DIC.final;
 
+
+  // Si el navegador bloquea el autoplay con sonido, botón claro para
+  // reproducir; y el acceso con Nick nunca queda bloqueado.
+  const startBtn = document.getElementById('intro-start');
+  const introForm = document.getElementById('intro-name-form');
+  const showAccess = () => {
+    if (poster) poster.hidden = false;
+    if (video) video.hidden = true;
+    if (introForm) introForm.hidden = false;
+    document.querySelector('.intro-stage')?.classList.add('is-final');
+  };
+  if (video && startBtn) {
+    const paintStart = () => {
+      if (!video.paused || video.ended) { startBtn.hidden = true; return; }
+      startBtn.hidden = false;
+      startBtn.textContent = '▶ Reproducir intro';
+    };
+    video.addEventListener('pause', paintStart);
+    video.addEventListener('playing', paintStart);
+    video.addEventListener('error', () => { paintStart(); });
+    setTimeout(paintStart, 800);
+    startBtn.addEventListener('click', () => { video.muted = false; video.play().catch(showAccess); });
+  }
+  // Red de seguridad: si el video no termina en 15 s, mostrar el acceso.
+  setTimeout(() => { if (video && !video.ended && video.paused) showAccess(); }, 15000);
 
   // Al terminar de hablar, el duende señala hacia abajo el espacio del nick
   if (video && poster) video.addEventListener('ended', () => {

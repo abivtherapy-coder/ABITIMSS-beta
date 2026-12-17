@@ -107,3 +107,13 @@ html[data-season="diciembre"] .eyebrow{color:#b91c1c}
   border:2px solid #f7c948;box-shadow:0 10px 26px #0008;cursor:pointer;
 }
 .intro-stage.is-final #intro-name-status{position:static;width:100%}
+
+/* Botón claro de reproducir intro si el autoplay se bloquea */
+html[data-season="diciembre"] .intro-start{
+  position:absolute;left:50%;bottom:18%;transform:translateX(-50%);
+  z-index:6;padding:14px 26px;border-radius:999px;border:2px solid #f5c542;
+  background:linear-gradient(180deg,#b91c1c,#7f1d1d);color:#fff;
+  font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer;
+}
+html[data-season="diciembre"] .intro-start[hidden]{display:none}
