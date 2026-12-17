@@ -203,3 +203,10 @@ html[data-season="diciembre"] .home-welcome{
   background-image:none!important}
 html[data-season="diciembre"] .home-welcome::before,
 html[data-season="diciembre"] .home-welcome::after{background-image:none!important;content:none!important}
+
+/* "Navidad" del encabezado en blanco con resplandor */
+html[data-season="diciembre"] #month-name,
+html[data-season="diciembre"] #theme-symbols,
+html[data-season="diciembre"] #portal-date{
+  color:#fff!important;
+  text-shadow:0 0 6px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.55),0 2px 4px rgba(0,0,0,.7)!important}
