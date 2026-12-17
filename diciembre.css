@@ -169,3 +169,8 @@ html[data-season="diciembre"] .tool-card p,
 html[data-season="diciembre"] .tool-card span{
   text-shadow:none;
 }
+
+/* Logo A tamaño B de BiometrIMSS, no gigante */
+html[data-season="diciembre"] .abitimss-header-logo{
+  width:56px!important;height:56px!important;max-width:56px!important;max-height:56px!important;
+  object-fit:contain!important;flex:0 0 auto}
