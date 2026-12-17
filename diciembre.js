@@ -8,6 +8,13 @@
   document.documentElement.dataset.season = 'diciembre';
   if ((window.ABITIMSS_DIC||{}).hero) document.documentElement.style.setProperty('--caratula-diciembre', `url("${window.ABITIMSS_DIC.hero}")`);
 
+  // Logo acordado: la A verde/dorada con estetoscopio de la carátula opción A
+  const headerLogo = document.querySelector('.abitimss-header-logo');
+  if (headerLogo && (window.ABITIMSS_DIC||{}).logo) headerLogo.src = window.ABITIMSS_DIC.logo;
+  document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(l => {
+    if ((window.ABITIMSS_DIC||{}).logo) l.href = window.ABITIMSS_DIC.logo;
+  });
+
   // Intro temporal de diciembre: duende con lentes corregidos, voz intacta
   const video = document.getElementById('intro-video');
   if (video) {
