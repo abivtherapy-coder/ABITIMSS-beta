@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08745a">
+<meta name="description" content="ABITIMSS: planes de cuidados, notas, priorización y calculadoras de enfermería.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ABITIMSS BETA · Diciembre 🎄</title>
+<link rel="icon" type="image/png" sizes="192x192" href="https://abitimss.abisaij030.chatgpt.site/assets/abitimss-icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="https://abitimss.abisaij030.chatgpt.site/assets/abitimss-icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css?v=release28">
+<link rel="stylesheet" href="intro.css?v=release28">
+<link rel="stylesheet" href="enhancements.css?v=release28">
+<link rel="stylesheet" href="specialty.css">
+<link rel="stylesheet" href="diciembre.css">
+</head>
+<body>
+<div class="connection-banner" id="connection-banner" hidden role="status">Sin internet · Las herramientas offline siguen disponibles</div>
+<div class="update-banner" id="update-banner" hidden role="status" aria-live="polite"><img src="https://abitimss.abisaij030.chatgpt.site/assets/abitimss-logo-transparent.png" alt="ABITIMSS" width="1627" height="967"><div><strong>ACTUALIZA TU APP</strong><span>Hay una nueva versión disponible. Conserva tu avance al actualizar.</span></div><button type="button" id="update-now">Actualizar ahora</button></div>
+<main>
+
+<header class="topbar theme-header">
+<a href="#home" class="portal-brand" data-open="home" aria-label="ABITIMSS · Inicio">
+<img class="abitimss-header-logo" src="https://abitimss.abisaij030.chatgpt.site/assets/abitimss-logo-transparent.png" alt="ABITIMSS · Cofia y libro" width="1627" height="967">
+</a>
+<div class="theme-header-art">
+<strong id="month-name">Tema del mes</strong>
+<span aria-hidden="true" id="theme-symbols">✦</span>
+</div>
+<a class="biometrimss-access" href="https://abivtherapy-coder.github.io/BiometrIMSS/" aria-label="Abrir BIOMETRIMSS"><img src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-logo.png" alt="" width="36" height="36"><span>BIOMETRIMSS ↗</span></a>
+</header>
+<nav class="module-nav" aria-label="Apartados principales">
+<button data-open="home">Inicio</button>
+<button data-open="specialty">Mi área</button>
+<button data-open="priority">Prioridad de pacientes</button>
+<button data-open="notes">Notas de enfermería</button>
+<button data-open="care">PAE</button>
+<button data-open="calc">Escalas y calculadoras</button>
+<button data-open="reminders">Alertas</button>
+</nav>
+<div class="active-area" id="active-area" hidden><span id="active-area-label"></span><button type="button" id="change-area">Cambiar área</button></div>
+<section id="home" class="tool portal-home home-v2">
+<div class="home-welcome">
+<div class="home-welcome-top">
+<span class="home-status">
+<i aria-hidden="true">
+</i> Modo guardia</span>
+<span class="home-season" id="portal-theme">Tu asistente</span>
+</div>
+<p class="home-eyebrow" id="home-greeting-kicker">ABITIMSS · TU ENFERMERO ASISTENTE</p>
+<h1 id="home-greeting">¡Hola!</h1>
+<div class="home-welcome-body">
+<div class="home-welcome-copy">
+<p class="home-tagline" id="home-guard-message">Contigo en<br>cada guardia.</p>
+<p class="home-description">Apoyo para organizar pacientes, elaborar notas, preparar planes de cuidados y consultar escalas y cálculos de enfermería.</p>
+</div>
+<img class="home-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Avatar de ABITIMSS" width="1136" height="1360" fetchpriority="high">
+</div>
+<img class="home-sleep-scene" src="https://abitimss.abisaij030.chatgpt.site/assets/abitimss-zombie-madrugada-v1.png" alt="Avatar zombi de ABITIMSS descansando en su sleeping bag debajo del escritorio de enfermería" width="1536" height="1024">
+</div>
+<div class="home-utilities" aria-label="Personalización y ayuda">
+<button type="button" data-window="area-window" aria-haspopup="dialog">Mi área</button>
+<button type="button" data-window="nick-window" aria-haspopup="dialog">Mi nick</button>
+<button type="button" data-window="manual-window" aria-haspopup="dialog">Manual</button>
+</div>
+<div class="home-section-heading">
+<h2>Herramientas de enfermería</h2>
+
+</div>
+<div class="home-actions" aria-label="Herramientas de ABITIMSS">
+<button class="home-action" type="button" data-open="priority">
+<span class="home-action-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12l2 2 5-5M8 18h7"/>
+</svg>
+</span>
+<span class="home-action-copy">
+<strong>Prioridad de pacientes</strong>
+<span>Orden sugerido de atención y datos a vigilar</span>
+</span>
+<span class="home-action-arrow" aria-hidden="true">›</span>
+</button>
+<button class="home-action" type="button" data-open="notes">
+<span class="home-action-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M8 5h10v16H4V5h4M8 3h6v4H8zM8 11h6M8 15h6"/>
+</svg>
+</span>
+<span class="home-action-copy">
+<strong>Notas de enfermería</strong>
+<span>Tu valoración en un informe de consulta</span>
+</span>
+<span class="home-action-arrow" aria-hidden="true">›</span>
+</button>
+<button class="home-action" type="button" data-open="care">
+<span class="home-action-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M8 5h12M8 12h9M8 19h6M3 5h.01M3 12h.01M3 19h.01"/>
+</svg>
+</span>
+<span class="home-action-copy">
+<strong>PAE</strong>
+<span>Planes de cuidado · NANDA, NIC y NOC</span>
+</span>
+<span class="home-action-arrow" aria-hidden="true">›</span>
+</button>
+<button class="home-action" type="button" data-open="calc">
+<span class="home-action-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<rect x="5" y="3" width="14" height="18" rx="2"/>
+<path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/>
+</svg>
+</span>
+<span class="home-action-copy">
+<strong>Escalas y calculadoras</strong>
+<span>IMC real y herramientas para tu guardia</span>
+</span>
+<span class="home-action-arrow" aria-hidden="true">›</span>
+</button>
+<button class="home-action" type="button" data-open="reminders">
+<span class="home-action-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M12 2V1"/></svg>
+</span>
+<span class="home-action-copy">
+<strong>Alertas y recordatorios</strong>
+<span>Signos vitales, glucometrías y cuidados programados</span>
+</span>
+<span class="home-action-arrow" aria-hidden="true">›</span>
+</button>
+</div>
+<div class="home-engine" role="status">
+<span class="engine-dot" id="engine-dot">
+</span>
+<div>
+<strong id="engine-label">Comprobando motor de IA…</strong>
+<p id="engine-detail">Las calculadoras funcionan en este dispositivo.</p>
+</div>
+</div>
+<div class="install-card" id="install-card" hidden>
+<img src="https://abitimss.abisaij030.chatgpt.site/assets/abitimss-icon-192.png" alt="Icono de ABITIMSS">
+<div><strong>Instala ABITIMSS</strong><span>Acceso con su icono desde tu pantalla de inicio y herramientas disponibles sin conexión.</span></div>
+<button class="button button-secondary" type="button" id="install-app">Instalar app</button>
+<p id="install-status" role="status" aria-live="polite"></p>
+</div>
+<section class="saved-reports" aria-labelledby="saved-reports-title">
+<div class="saved-reports-heading"><div><p class="home-intro-kicker">DENTRO DE LA APP</p><h2 id="saved-reports-title">Informes consultivos</h2></div><button class="button button-secondary" type="button" id="clear-reports" hidden>Borrar informes</button></div>
+<p>Si lo deseas, conserva aquí las propuestas ilustrativas de esta guardia. No se descargan ni sustituyen el expediente clínico.</p>
+<div id="saved-report-list"><p class="note">Todavía no guardaste informes.</p></div>
+<p id="saved-report-status" role="status" aria-live="polite"></p>
+</section>
+<a class="setup-link" href="/setup">Configuración del propietario</a>
+</section>
+<nav id="scale-tabs" class="tabs" hidden role="tablist" aria-label="Calculadoras y escalas">
+<button role="tab" id="tab-calc" aria-controls="calc" aria-selected="true" tabindex="0" data-tab="calc">🧮 Calculadora</button>
+<button role="tab" id="tab-imc" aria-controls="imc" aria-selected="false" tabindex="-1" data-tab="imc">⚖️ IMC real</button>
+<button role="tab" id="tab-g" aria-controls="g" aria-selected="false" tabindex="-1" data-tab="g">🧠 Glasgow</button>
+<button role="tab" id="tab-r" aria-controls="r" aria-selected="false" tabindex="-1" data-tab="r">😴 Ramsay</button>
+<button role="tab" id="tab-b" aria-controls="b" aria-selected="false" tabindex="-1" data-tab="b">🛏️ Braden</button>
+<button role="tab" id="tab-m" aria-controls="m" aria-selected="false" tabindex="-1" data-tab="m">⚠️ Morse</button>
+<button role="tab" id="tab-iv" aria-controls="iv" aria-selected="false" tabindex="-1" data-tab="iv">💧 Goteo</button>
+<button role="tab" id="tab-p" aria-controls="p" aria-selected="false" tabindex="-1" data-tab="p">🌡️ Pérdidas</button>
+<button role="tab" id="tab-pam" aria-controls="pam" aria-selected="false" tabindex="-1" data-tab="pam">❤️ PAM</button>
+</nav>
+<section class="tool reminders-home" id="reminders" aria-labelledby="title-reminders" hidden>
+<div class="reminder-heading">
+<div><p class="eyebrow">CONTROL DURANTE LA GUARDIA</p><h2 id="title-reminders">🔔 Alertas y recordatorios</h2></div>
+<label class="alert-master"><span>Alertas</span><input id="alerts-enabled" type="checkbox" role="switch" checked><i aria-hidden="true"></i></label>
+</div>
+<p class="note">Programa recordatorios por cama sin escribir nombres ni NSS. Puedes apagarlos todos sin borrar la programación.</p>
+<form class="break-alarm-card" id="break-alarm-form">
+<div class="break-alarm-icon" aria-hidden="true">⏰</div>
+<div class="break-alarm-copy"><p class="eyebrow">ALARMA DE BREAK</p><h3>Terminar de leer y volver a la guardia</h3><span>Elige la hora exacta en que quieres recibir el aviso.</span></div>
+<label for="break-alarm-time">Hora de regreso<input id="break-alarm-time" name="alarmAt" type="datetime-local" required></label>
+<label for="break-alarm-label">Mensaje · opcional<input id="break-alarm-label" name="label" maxlength="90" placeholder="Ej. Terminó el break, regresa a piso"></label>
+<button class="button" type="submit">Programar alarma</button>
+<p id="break-alarm-status" role="status" aria-live="polite"></p>
+</form>
+<div class="notification-permission" id="notification-permission">
+<div><strong>Avisos del dispositivo</strong><span>ABITIMSS sólo enviará los recordatorios que tú programes. Puedes desactivarlos cuando quieras.</span></div>
+<button class="button button-secondary" type="button" id="enable-notifications">Permitir avisos</button>
+<p id="notification-status" role="status" aria-live="polite"></p>
+</div>
+<form id="reminder-form" class="reminder-form">
+<div class="fields">
+<label>Tipo de cuidado<select name="type" id="reminder-type" required>
+<option value="vitals">Toma de signos vitales</option>
+<option value="glucose">Glucometría</option>
+<option value="reposition">Movilización o cambio postural</option>
+<option value="custom">Cuidado especial personalizado</option>
+</select></label>
+<label>Cama o referencia<input name="bed" maxlength="30" required placeholder="Ej. Cama 12 A"></label>
+<label>Repetir cada<select name="interval" required>
+<option value="30">30 minutos</option><option value="60">1 hora</option><option value="120" selected>2 horas</option><option value="180">3 horas</option><option value="240">4 horas</option><option value="360">6 horas</option><option value="480">8 horas</option><option value="720">12 horas</option>
+</select></label>
+<label>Primer aviso · opcional<input name="firstAt" type="datetime-local"></label>
+<label class="full">Indicaciones o cuidado específico · opcional<textarea name="detail" rows="3" maxlength="220" placeholder="Ej. Vigilar tolerancia y revisar la piel según el plan individual"></textarea></label>
+</div>
+<button class="button" type="submit">＋ Agregar recordatorio</button>
+</form>
+<p id="reminder-form-status" role="status" aria-live="polite"></p>
+<div class="reminder-list-heading"><h3>Recordatorios de esta guardia</h3><span id="reminder-count">0</span></div>
+<div id="reminder-list" class="reminder-list"><p class="note">Todavía no agregaste recordatorios.</p></div>
+<aside class="clinical-reminder-note">
+<strong>Frecuencia individualizada</strong>
+<p>El intervalo de movilización debe basarse en valoración clínica, movilidad, tolerancia cutánea, comodidad, superficie de apoyo y protocolo del servicio. “Cada 2 horas” es una opción configurable, no una regla universal.</p>
+<a href="https://www.internationalguideline.com/repositioning" target="_blank" rel="noopener noreferrer">Guía internacional sobre reposicionamiento ↗</a>
+</aside>
+<p class="note reminder-limit"><strong>Importante:</strong> sin conexión funciona mientras ABITIMSS permanezca abierta. Si se cierra por completo, mostrará lo vencido al abrirla de nuevo; una alarma exacta en segundo plano requiere una versión móvil nativa o notificaciones push con servidor.</p>
+</section>
+<section class="tool calculator-home" id="calc" aria-labelledby="title-calc" hidden>
+<div class="calculator-hero basic-calculator-hero">
+<div class="calculator-hero-copy">
+<p class="eyebrow">FUNCIONA SIN INTERNET</p>
+<h2 id="title-calc">🧮 Calculadora básica</h2>
+<p>Suma, resta, multiplica, divide y calcula porcentajes durante tu guardia.</p>
+</div>
+<img class="calculator-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/abitimss-zombie-calculadora-octubre-v1.png" alt="Avatar de ABITIMSS sosteniendo una calculadora gigante">
+</div>
+<div class="basic-calculator" aria-label="Calculadora básica">
+<div class="calculator-screen" aria-live="polite" aria-atomic="true">
+<span id="calc-expression">Lista para calcular</span>
+<output id="calc-display">0</output>
+</div>
+<div class="calculator-keys">
+<button class="calc-key calc-control" type="button" data-calc-action="clear" aria-label="Borrar todo">AC</button>
+<button class="calc-key calc-control" type="button" data-calc-action="sign" aria-label="Cambiar signo">±</button>
+<button class="calc-key calc-control" type="button" data-calc-action="percent" aria-label="Porcentaje">%</button>
+<button class="calc-key calc-operator" type="button" data-calc-operator="/" aria-label="Dividir">÷</button>
+<button class="calc-key" type="button" data-calc-digit="7">7</button>
+<button class="calc-key" type="button" data-calc-digit="8">8</button>
+<button class="calc-key" type="button" data-calc-digit="9">9</button>
+<button class="calc-key calc-operator" type="button" data-calc-operator="*" aria-label="Multiplicar">×</button>
+<button class="calc-key" type="button" data-calc-digit="4">4</button>
+<button class="calc-key" type="button" data-calc-digit="5">5</button>
+<button class="calc-key" type="button" data-calc-digit="6">6</button>
+<button class="calc-key calc-operator" type="button" data-calc-operator="-" aria-label="Restar">−</button>
+<button class="calc-key" type="button" data-calc-digit="1">1</button>
+<button class="calc-key" type="button" data-calc-digit="2">2</button>
+<button class="calc-key" type="button" data-calc-digit="3">3</button>
+<button class="calc-key calc-operator" type="button" data-calc-operator="+" aria-label="Sumar">+</button>
+<button class="calc-key calc-control" type="button" data-calc-action="backspace" aria-label="Borrar último dígito">⌫</button>
+<button class="calc-key" type="button" data-calc-digit="0">0</button>
+<button class="calc-key" type="button" data-calc-action="decimal" aria-label="Punto decimal">.</button>
+<button class="calc-key calc-equals" type="button" data-calc-action="equals" aria-label="Igual">=</button>
+</div>
+</div>
+<p class="note">Los cálculos permanecen únicamente en pantalla y no se guardan en el expediente.</p>
+</section>
+<section id="care" class="tool ai-module" hidden aria-labelledby="title-care">
+<div class="care-guide">
+<img class="care-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Tu avatar de ABITIMSS">
+<div>
+<p class="eyebrow">NANDA · NOC · NIC</p>
+<h2 id="title-care">PAE · Plan de cuidados</h2>
+</div>
+</div>
+<p class="note">Incluye contexto, datos objetivos, lo que refiere el paciente y signos vitales con hora. Sin datos que identifiquen al paciente.</p>
+<div class="shared-patient-panel" data-shared-panel="care">
+<div><strong>Datos importados de Prioridad</strong><span>Selecciona una cama. La IA sugerirá diagnósticos NANDA-I y cuidados a partir de su valoración.</span></div>
+<label for="shared-care-patient">Paciente<select id="shared-care-patient" data-shared-select="care"><option value="">Primero agrega pacientes en Prioridad</option></select></label>
+<button class="button button-secondary" type="button" data-independent="care">Consulta independiente</button>
+</div>
+<div class="pae-resource">
+<div><p class="eyebrow">CONSULTA OPCIONAL</p><strong>Diagnósticos y etiquetas de enfermería</strong><span>Busca una etiqueta o código específico en la herramienta externa de apoyo.</span></div>
+<a class="button button-secondary" data-nanda-link href="https://apps.apple.com/app/id6502212025" target="_blank" rel="noopener noreferrer">Consultar NANDA · NIC · NOC ↗</a>
+<small>Requiere internet. Verifica los códigos con la fuente oficial de tu servicio.</small>
+</div>
+<form data-ai-form="care">
+<p class="note">El plan incluye diagnóstico de enfermería, dominio y clase NANDA-I, resultados NOC e intervenciones NIC. Las correspondencias propuestas quedan pendientes de verificación con la fuente oficial de tu servicio. Si faltan datos, aparecerán apartados para registrar respuestas y actualizar el PAE conservando tu valoración.</p>
+<label for="input-care">Valoración, signos y síntomas</label>
+<textarea id="input-care" name="case" rows="7" maxlength="12000" required placeholder="Escribe aquí tu valoración…">
+</textarea>
+<label class="care-check ai-consent">
+<input name="consent" type="checkbox" required> Confirmo que no incluí nombres, NSS ni otros datos identificables. Al consultar, estos datos se enviarán al proveedor de IA configurado.</label>
+<div class="tool-actions">
+<button class="button" type="submit">Sugerir plan de cuidados</button>
+<button class="button button-secondary" type="reset">Limpiar</button>
+</div>
+</form>
+<p class="ai-status" id="status-care" role="status" aria-live="polite">
+</p>
+<div id="result-care" class="ai-report" hidden>
+<div class="care-report-heading">
+<p class="eyebrow">Propuesta para revisión profesional</p>
+<button class="button button-secondary" type="button" data-save-report="care">Guardar informe</button>
+<button class="button button-secondary" type="button" data-motion="care" aria-pressed="true">Pausar movimiento</button>
+</div>
+<div id="cards-care" class="care-cards">
+</div>
+<section id="care-complements" aria-label="Datos para complementar el PAE"></section>
+</div>
+</section>
+<section id="notes" class="tool ai-module" hidden aria-labelledby="title-notes">
+<div class="care-guide">
+<img class="care-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Tu avatar de ABITIMSS">
+<div>
+<p class="eyebrow">Informe para consulta</p>
+<h2 id="title-notes">Notas de enfermería</h2>
+</div>
+</div>
+<p class="note">La nota se organiza como tu hoja: signos y síntomas, problema interdependiente, diagnóstico de enfermería, intervenciones de colaboración, actividades de enfermería, respuesta y evolución, observación y plan de alta. Completa sólo lo observado o realizado; lo faltante queda señalado.</p>
+<div class="shared-patient-panel" data-shared-panel="notes">
+<div><strong>Datos importados de Prioridad</strong><span>Selecciona la misma cama del PAE para relacionar sus propuestas con la nota. Completa sólo cuidados realizados y respuesta observada. También puedes consultar de forma independiente.</span></div>
+<label for="shared-notes-patient">Paciente<select id="shared-notes-patient" data-shared-select="notes"><option value="">Primero agrega pacientes en Prioridad</option></select></label>
+<button class="button button-secondary" type="button" data-independent="notes">Consulta independiente</button>
+</div>
+<form data-ai-form="notes">
+<label for="input-notes">Valoración, acciones realizadas y respuesta observada</label>
+<textarea id="input-notes" name="case" rows="10" maxlength="12000" required placeholder="Describe los hallazgos y signos vitales, problemas documentados, diagnóstico de enfermería si está confirmado, indicaciones y avisos al equipo, cuidados realizados, respuesta observada, pendientes y educación de alta si se realizó.">
+</textarea>
+<label class="care-check ai-consent">
+<input name="consent" type="checkbox" required> Confirmo que no incluí nombres, NSS ni otros datos identificables. Al consultar, estos datos se enviarán al proveedor de IA configurado.</label>
+<div class="tool-actions">
+<button class="button" type="submit">Sugerir nota</button>
+<button class="button button-secondary" type="reset">Limpiar</button>
+</div>
+</form>
+<p class="ai-status" id="status-notes" role="status" aria-live="polite">
+</p>
+<div id="result-notes" class="ai-report" hidden>
+<div class="care-report-heading">
+<p class="eyebrow">Propuesta para revisión profesional</p>
+<button class="button button-secondary" type="button" data-save-report="notes">Guardar informe</button>
+<button class="button button-secondary" type="button" data-motion="notes" aria-pressed="true">Pausar movimiento</button>
+</div>
+<div id="cards-notes" class="care-cards">
+</div>
+</div>
+</section>
+<section id="priority" class="tool ai-module" hidden aria-labelledby="title-priority">
+<div class="care-guide">
+<img class="care-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Tu avatar de ABITIMSS">
+<div>
+<p class="eyebrow">Camas · Estado actual · Vigilancia</p>
+<h2 id="title-priority">Priorizar pacientes</h2>
+</div>
+</div>
+<p class="note">Agrega cada paciente con sus datos actuales. La lista permanece durante esta sesión; si necesitas cerrar la app, puedes guardar la guardia en este dispositivo.</p>
+<form id="patient-form">
+<div class="fields">
+<label>Cama<input name="bed" maxlength="30" required placeholder="Ej. 12 A">
+</label>
+<label>Diagnóstico médico<input name="diagnosis" maxlength="180" required placeholder="Diagnóstico registrado">
+</label>
+<label>T/A sistólica (mmHg)<input name="systolic" type="number" inputmode="decimal" step="any" min="1" required placeholder="120">
+</label>
+<label>T/A diastólica (mmHg)<input name="diastolic" type="number" inputmode="decimal" step="any" min="1" required placeholder="80">
+</label>
+<label>Temperatura (°C)<input name="temperature" type="number" inputmode="decimal" step="any" min="1" required placeholder="36.5">
+</label>
+<label>FC (latidos/min)<input name="heartRate" type="number" inputmode="decimal" step="any" min="0" required placeholder="80">
+</label>
+<label>SpO₂ (%)<input name="spo2" type="number" inputmode="decimal" step="any" min="0" max="100" required placeholder="98">
+</label>
+<label>Frecuencia respiratoria (resp/min)<input name="respiratoryRate" type="number" inputmode="decimal" step="any" min="0" required placeholder="18">
+</label>
+<label>Hora de medición · opcional<input name="measuredAt" type="time">
+</label>
+<label>Edad (años) · opcional<input name="age" type="number" inputmode="decimal" step="any" min="0" max="130">
+</label>
+<label class="full">Estado actual, cambios, oxígeno y pendientes · opcional<textarea name="observations" rows="3" maxlength="350" placeholder="Ej. estado de conciencia, síntomas actuales, aire ambiente u oxígeno, cambios recientes…">
+</textarea>
+</label>
+</div>
+<div class="tool-actions">
+<button class="button" type="submit" id="patient-add">＋ Agregar paciente</button>
+<button class="button button-secondary" type="button" id="patient-cancel" hidden>Cancelar edición</button>
+</div>
+</form>
+<p id="patient-status" role="status" aria-live="polite">
+</p>
+<div class="guard-save-card" aria-labelledby="guard-save-title">
+<div>
+<p class="eyebrow">CONTINUIDAD SIN INTERNET</p>
+<strong id="guard-save-title">Guardar o recuperar esta guardia</strong>
+<span>Conserva localmente la lista y los borradores de Notas y PAE durante un máximo de 24 horas.</span>
+</div>
+<div class="guard-save-actions">
+<button class="button" type="button" id="guard-save">Guardar guardia</button>
+<button class="button button-secondary" type="button" id="guard-restore">Restaurar guardia</button>
+<button class="button button-secondary danger-button" type="button" id="guard-clear">Finalizar y borrar</button>
+</div>
+<p id="guard-save-status" role="status" aria-live="polite"></p>
+<small>No incluyas nombres, NSS ni datos identificables. En un equipo compartido, borra la guardia al terminar.</small>
+</div>
+<div class="patient-list-heading">
+<h3>Pacientes agregados</h3>
+<span id="patient-count">0</span>
+</div>
+<div id="patient-list" class="patient-list">
+<p class="note">Todavía no agregaste pacientes.</p>
+</div>
+<form data-ai-form="priority">
+<input type="hidden" name="case" id="input-priority">
+<label class="care-check ai-consent">
+<input name="consent" type="checkbox" required> Confirmo que no incluí nombres, NSS ni otros datos identificables. Al consultar, estos datos se enviarán al proveedor de IA configurado.</label>
+<div class="tool-actions">
+<button class="button" type="submit">Sugerir orden y vigilancia</button>
+<button class="button button-secondary" type="reset">Vaciar lista</button>
+</div>
+</form>
+<p class="ai-status" id="status-priority" role="status" aria-live="polite">
+</p>
+<div id="result-priority" class="ai-report" hidden>
+<div class="care-report-heading">
+<p class="eyebrow">Propuesta para revisión profesional</p>
+<button class="button button-secondary" type="button" data-save-report="priority">Guardar informe</button>
+<button class="button button-secondary" type="button" data-motion="priority" aria-pressed="true">Pausar movimiento</button>
+</div>
+<div id="cards-priority" class="care-cards">
+</div>
+</div>
+</section>
+<section class="tool calculator-home" id="imc" aria-labelledby="title-imc" hidden>
+<div class="calculator-hero">
+<div class="calculator-hero-copy">
+<p class="eyebrow">ESCALAS Y CALCULADORAS</p>
+<h2 id="title-imc">⚖️ IMC real</h2>
+<p>Calcula el índice de masa corporal con peso y estatura. El resultado es orientativo y debe interpretarse dentro del contexto clínico.</p>
+</div>
+<img id="calculator-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Avatar de ABITIMSS sosteniendo una calculadora gigante">
+</div>
+<div class="fields">
+<label for="imc_peso">Peso actual (kg)<input id="imc_peso" type="number" inputmode="decimal" placeholder="70" min="1" max="500" step="0.1"></label>
+<label for="imc_estatura">Estatura (cm)<input id="imc_estatura" type="number" inputmode="decimal" placeholder="170" min="50" max="250" step="0.1"></label>
+</div>
+<div class="result" id="result-imc" role="status" aria-live="polite"><strong>—</strong><p>Ingresa peso y estatura para calcular.</p></div>
+<div class="tool-actions"><button class="button button-secondary" type="button" data-reset="imc">Limpiar</button><button class="button" type="button" data-copy="imc">Copiar resultado</button></div>
+<p class="copy-status" id="copy-imc" role="status"></p>
+<p class="note">No usar como único criterio en embarazo, edema importante, amputaciones, atletas o personas con composición corporal atípica.</p>
+</section>
+<section class="tool" id="g" aria-labelledby="title-g" >
+<p class="eyebrow">Nivel de conciencia · Adultos</p>
+<h2 id="title-g">🧠 Glasgow</h2>
+<p class="note">Registra cada respuesta observada. Un componente no evaluable se indica como NT y no permite calcular un total válido.</p>
+<div class="fields">
+<label for="go">Respuesta ocular<select id="go">
+<option value="">Selecciona…</option>
+<option value="4">4 · Espontánea</option>
+<option value="3">3 · Al sonido</option>
+<option value="2">2 · A la presión</option>
+<option value="1">1 · Ausente</option>
+<option value="NT">No evaluable (NT)</option>
+</select>
+</label>
+<label for="gv">Respuesta verbal<select id="gv">
+<option value="">Selecciona…</option>
+<option value="5">5 · Orientación conservada</option>
+<option value="4">4 · Conversación confusa</option>
+<option value="3">3 · Palabras sueltas</option>
+<option value="2">2 · Sonidos</option>
+<option value="1">1 · Ausente</option>
+<option value="NT">No evaluable (NT)</option>
+</select>
+</label>
+<label for="gm">Respuesta motora<select id="gm">
+<option value="">Selecciona…</option>
+<option value="6">6 · Sigue órdenes</option>
+<option value="5">5 · Localiza estímulo</option>
+<option value="4">4 · Flexión normal / retirada</option>
+<option value="3">3 · Flexión anormal</option>
+<option value="2">2 · Extensión</option>
+<option value="1">1 · Ausente</option>
+<option value="NT">No evaluable (NT)</option>
+</select>
+</label>
+</div>
+<div class="result" id="result-g" role="status" aria-live="polite">
+<strong>—</strong>
+<p>Completa todos los campos para calcular.</p>
+</div>
+<div class="tool-actions">
+<button class="button button-secondary" type="button" data-reset="g">Limpiar</button>
+<button class="button" type="button" data-copy="g">Copiar resultado</button>
+</div>
+<p class="copy-status" id="copy-g" role="status">
+</p>
+<p class="source">
+<a href="https://www.glasgowcomascale.org/gcs-aid/" target="_blank" rel="noopener noreferrer">Glasgow Coma Scale ↗</a>
+</p>
+</section>
+<section class="tool" id="r" aria-labelledby="title-r" hidden>
+<p class="eyebrow">Profundidad de sedación</p>
+<h2 id="title-r">😴 Ramsay</h2>
+<p class="note">Describe la respuesta a los estímulos; el nivel 6 no equivale por sí solo a un diagnóstico de coma.</p>
+<div class="fields">
+<label for="rs">Respuesta observada<select id="rs">
+<option value="">Selecciona…</option>
+<option value="1">1 · Inquietud o agitación</option>
+<option value="2">2 · Colabora y está tranquilo, orientado</option>
+<option value="3">3 · Responde únicamente a órdenes</option>
+<option value="4">4 · Respuesta rápida a toque glabelar o sonido fuerte</option>
+<option value="5">5 · Respuesta tardía a toque glabelar o sonido fuerte</option>
+<option value="6">6 · Sin respuesta a esos estímulos</option>
+</select>
+</label>
+</div>
+<div class="result" id="result-r" role="status" aria-live="polite">
+<strong>—</strong>
+<p>Completa todos los campos para calcular.</p>
+</div>
+<div class="tool-actions">
+<button class="button button-secondary" type="button" data-reset="r">Limpiar</button>
+<button class="button" type="button" data-copy="r">Copiar resultado</button>
+</div>
+<p class="copy-status" id="copy-r" role="status">
+</p>
+<p class="source">
+<a href="https://pubmed.ncbi.nlm.nih.gov/4835444/" target="_blank" rel="noopener noreferrer">Ramsay et al., 1974 ↗</a>
+</p>
+</section>
+<section class="tool" id="b" aria-labelledby="title-b" hidden>
+<p class="eyebrow">Riesgo de lesión por presión</p>
+<h2 id="title-b">🛏️ Braden</h2>
+<p class="note">Introduce las puntuaciones de cada rubro a partir de la escala oficial de tu servicio. Braden Scale © 1988 Barbara Braden y Nancy Bergstrom.</p>
+<div class="fields">
+<label for="b1">Percepción sensorial<select id="b1">
+<option value="">Selecciona…</option>
+<option value="1">1 puntos</option>
+<option value="2">2 puntos</option>
+<option value="3">3 puntos</option>
+<option value="4">4 puntos</option>
+</select>
+</label>
+<label for="b2">Humedad<select id="b2">
+<option value="">Selecciona…</option>
+<option value="1">1 puntos</option>
+<option value="2">2 puntos</option>
+<option value="3">3 puntos</option>
+<option value="4">4 puntos</option>
+</select>
+</label>
+<label for="b3">Actividad<select id="b3">
+<option value="">Selecciona…</option>
+<option value="1">1 puntos</option>
+<option value="2">2 puntos</option>
+<option value="3">3 puntos</option>
+<option value="4">4 puntos</option>
+</select>
+</label>
+<label for="b4">Movilidad<select id="b4">
+<option value="">Selecciona…</option>
+<option value="1">1 puntos</option>
+<option value="2">2 puntos</option>
+<option value="3">3 puntos</option>
+<option value="4">4 puntos</option>
+</select>
+</label>
+<label for="b5">Nutrición<select id="b5">
+<option value="">Selecciona…</option>
+<option value="1">1 puntos</option>
+<option value="2">2 puntos</option>
+<option value="3">3 puntos</option>
+<option value="4">4 puntos</option>
+</select>
+</label>
+<label for="b6">Fricción y cizallamiento<select id="b6">
+<option value="">Selecciona…</option>
+<option value="1">1 puntos</option>
+<option value="2">2 puntos</option>
+<option value="3">3 puntos</option>
+</select>
+</label>
+</div>
+<div class="result" id="result-b" role="status" aria-live="polite">
+<strong>—</strong>
+<p>Completa todos los campos para calcular.</p>
+</div>
+<div class="tool-actions">
+<button class="button button-secondary" type="button" data-reset="b">Limpiar</button>
+<button class="button" type="button" data-copy="b">Copiar resultado</button>
+</div>
+<p class="copy-status" id="copy-b" role="status">
+</p>
+<p class="source">
+<span>Bergstrom N, Braden BJ, Laguzza A, Holman V. The Braden Scale for Predicting Pressure Sore Risk. Nursing Research. 1987;36(4):205–210.</span><br>
+<a href="https://pubmed.ncbi.nlm.nih.gov/3299278/" target="_blank" rel="noopener noreferrer">Ver publicación original · PubMed</a><br>
+<a href="https://loinc.org/81636-3" target="_blank" rel="noopener noreferrer">Braden · Referencia de puntuación (LOINC) ↗</a>
+</p>
+</section>
+<section class="tool" id="m" aria-labelledby="title-m" hidden>
+<p class="eyebrow">Riesgo de caídas</p>
+<h2 id="title-m">⚠️ Morse</h2>
+<p class="note">Los puntos de corte usados aquí son 0–24, 25–44 y ≥45. Confirma los criterios de tu institución.</p>
+<div class="fields">
+<label for="m1">Antecedente de caídas (actual o últimos 3 meses)<select id="m1">
+<option value="">Selecciona…</option>
+<option value="0">No · 0</option>
+<option value="25">Sí · 25</option>
+</select>
+</label>
+<label for="m2">Más de un diagnóstico<select id="m2">
+<option value="">Selecciona…</option>
+<option value="0">No · 0</option>
+<option value="15">Sí · 15</option>
+</select>
+</label>
+<label for="m3">Apoyo al caminar<select id="m3">
+<option value="">Selecciona…</option>
+<option value="0">Ninguno / reposo / ayuda de personal · 0</option>
+<option value="15">Bastón, muletas o andador · 15</option>
+<option value="30">Se apoya en muebles · 30</option>
+</select>
+</label>
+<label for="m4">Vía IV o dispositivo heparinizado<select id="m4">
+<option value="">Selecciona…</option>
+<option value="0">No · 0</option>
+<option value="20">Sí · 20</option>
+</select>
+</label>
+<label for="m5">Marcha<select id="m5">
+<option value="">Selecciona…</option>
+<option value="0">Normal / reposo / inmóvil · 0</option>
+<option value="10">Débil · 10</option>
+<option value="20">Alterada · 20</option>
+</select>
+</label>
+<label for="m6">Conciencia de sus limitaciones<select id="m6">
+<option value="">Selecciona…</option>
+<option value="0">Las reconoce · 0</option>
+<option value="15">Las olvida o sobreestima capacidades · 15</option>
+</select>
+</label>
+</div>
+<div class="result" id="result-m" role="status" aria-live="polite">
+<strong>—</strong>
+<p>Completa todos los campos para calcular.</p>
+</div>
+<div class="tool-actions">
+<button class="button button-secondary" type="button" data-reset="m">Limpiar</button>
+<button class="button" type="button" data-copy="m">Copiar resultado</button>
+</div>
+<p class="copy-status" id="copy-m" role="status">
+</p>
+<p class="source">
+<a href="https://www.ahrq.gov/patient-safety/settings/hospital/fall-prevention/toolkit/index.html" target="_blank" rel="noopener noreferrer">AHRQ · Prevención de caídas ↗</a>
+</p>
+</section>
+<section class="tool" id="iv" aria-labelledby="title-iv" hidden>
+<p class="eyebrow">Velocidad de infusión</p>
+<h2 id="title-iv">💧 Goteo</h2>
+<p class="note">Confirma el factor impreso en el equipo. Las gotas por minuto se redondean a un número entero.</p>
+<div class="fields">
+<label for="iv_vol">Volumen (mL)<input id="iv_vol" type="number" inputmode="decimal" placeholder="1000" value="" min="0" step="any">
+</label>
+<label for="iv_t">Tiempo (horas)<input id="iv_t" type="number" inputmode="decimal" placeholder="8" value="" min="0" step="any">
+</label>
+<label for="iv_f">Factor del equipo (gotas/mL)<select id="iv_f">
+<option value="">Selecciona…</option>
+<option value="10">10 · Macrogotero</option>
+<option value="15">15 · Macrogotero</option>
+<option value="20">20 · Macrogotero</option>
+<option value="60">60 · Microgotero</option>
+</select>
+</label>
+</div>
+<div class="result" id="result-iv" role="status" aria-live="polite">
+<strong>—</strong>
+<p>Completa todos los campos para calcular.</p>
+</div>
+<div class="tool-actions">
+<button class="button button-secondary" type="button" data-reset="iv">Limpiar</button>
+<button class="button" type="button" data-copy="iv">Copiar resultado</button>
+</div>
+<p class="copy-status" id="copy-iv" role="status">
+</p>
+<p class="source">
+<a href="https://www.ncbi.nlm.nih.gov/books/NBK596732/" target="_blank" rel="noopener noreferrer">Nursing Skills · Cálculos de infusión ↗</a>
+</p>
+</section>
+<section class="tool" id="p" aria-labelledby="title-p" hidden>
+<p class="eyebrow">Estimación de pérdidas insensibles</p>
+<h2 id="title-p">🌡️ Pérdidas</h2>
+<p class="note">Estimación parametrizable, no una medición. La fiebre, ventilación y humidificación modifican las pérdidas; usa los coeficientes del protocolo de tu servicio. Los ajustes parten de 0%.</p>
+<div class="fields">
+<label for="p_peso">Peso (kg)<input id="p_peso" type="number" inputmode="decimal" placeholder="70" value="" min="0" step="any">
+</label>
+<label for="p_hrs">Periodo (horas)<input id="p_hrs" type="number" inputmode="decimal" placeholder="24" value="" min="0" max="24" step="any">
+</label>
+<label for="p_temp">Temperatura (°C)<input id="p_temp" type="number" inputmode="decimal" placeholder="37" value="" min="30" max="45" step="any">
+</label>
+<label for="p_coef">Coeficiente base (mL/kg/h)<input id="p_coef" type="number" inputmode="decimal" placeholder="" value="0.5" min="0" step="any">
+</label>
+<label for="p_fever">Ajuste por cada °C sobre 37.8 (%)<input id="p_fever" type="number" inputmode="decimal" placeholder="" value="0" min="0" step="any">
+</label>
+<label for="p_vma">Ajuste por VMA (%)<input id="p_vma" type="number" inputmode="decimal" placeholder="" value="0" min="0" step="any">
+</label>
+</div>
+<div class="result" id="result-p" role="status" aria-live="polite">
+<strong>—</strong>
+<p>Completa todos los campos para calcular.</p>
+</div>
+<div class="tool-actions">
+<button class="button button-secondary" type="button" data-reset="p">Limpiar</button>
+<button class="button" type="button" data-copy="p">Copiar resultado</button>
+</div>
+<p class="copy-status" id="copy-p" role="status">
+</p>
+<p class="source">
+<a href="https://www.ncbi.nlm.nih.gov/books/NBK544219/" target="_blank" rel="noopener noreferrer">Pérdidas insensibles ↗</a>
+</p>
+</section>
+<section class="tool" id="pam" aria-labelledby="title-pam" hidden>
+<p class="eyebrow">Presión arterial media</p>
+<h2 id="title-pam">❤️ PAM</h2>
+<p class="note">PAM ≈ (sistólica + 2 × diastólica) / 3. El valor aislado no confirma una perfusión adecuada.</p>
+<div class="fields">
+<label for="pam_sist">Presión sistólica (mmHg)<input id="pam_sist" type="number" inputmode="decimal" placeholder="120" value="" min="0" step="any">
+</label>
+<label for="pam_diast">Presión diastólica (mmHg)<input id="pam_diast" type="number" inputmode="decimal" placeholder="80" value="" min="0" step="any">
+</label>
+</div>
+<div class="result" id="result-pam" role="status" aria-live="polite">
+<strong>—</strong>
+<p>Completa todos los campos para calcular.</p>
+</div>
+<div class="tool-actions">
+<button class="button button-secondary" type="button" data-reset="pam">Limpiar</button>
+<button class="button" type="button" data-copy="pam">Copiar resultado</button>
+</div>
+<p class="copy-status" id="copy-pam" role="status">
+</p>
+<p class="source">
+<a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021" target="_blank" rel="noopener noreferrer">SCCM · Objetivo de PAM en choque séptico ↗</a>
+</p>
+</section>
+<section class="tool" id="specialty" hidden aria-labelledby="specialty-title">
+<p class="eyebrow">ENFERMERÍA POR ÁREAS</p><h2 id="specialty-title">Herramientas para tu área</h2>
+<p id="specialty-intro">Valoraciones, escalas y cálculos para acompañar tu guardia.</p>
+<label class="specialty-selector" for="specialty-area">Área de atención<select id="specialty-area"><option value="">Selecciona un área</option></select></label>
+<p class="specialty-offline">Valoraciones y cálculos disponibles sin internet después de abrir la app con conexión. Las fuentes externas y la IA necesitan internet.</p>
+<div id="specialty-content"></div>
+</section>
+<footer class="notice">ABITIMSS es un apoyo de consulta. Comprueba las propuestas con tu valoración y los protocolos del servicio. La IA puede equivocarse; los códigos oficiales requieren fuentes verificadas. Los borradores y propuestas se conservan en esta sesión de la pestaña. Puedes guardar una copia local por 24 horas con Guardar informe o Guardar guardia. Si hay deterioro o urgencia, actúa según el protocolo local sin esperar una respuesta de IA.</footer>
+</main>
+<dialog id="area-window" class="app-window" aria-labelledby="area-title">
+<header class="app-window-heading"><h2 id="area-title">Tu área de trabajo</h2><button type="button" data-close-window aria-label="Cerrar ventana">×</button></header>
+<section class="area-card" id="area-card" aria-labelledby="area-title">
+
+<p>Selecciona el área de esta guardia.</p>
+<div class="area-fields"><label for="area-select">Área<select id="area-select"><option value="">Selecciona tu área (opcional)</option><option value="general">Hospitalización general</option><option value="gineco">Ginecología y obstetricia</option><option value="pediatria">Pediatría</option><option value="neonatal">Terapia intensiva neonatal</option><option value="adultos">Terapia intensiva de adultos</option><option value="urgencias">Urgencias</option></select></label>
+<label id="service-field" for="service-select" hidden>Servicio<select id="service-select"><option value="">Todos los servicios</option><option value="interna">Medicina interna</option><option value="cirugia">Cirugía</option><option value="trauma">Trauma</option></select></label></div>
+<small>Tu selección se guarda en este dispositivo.</small><button type="button" class="button" data-open="specialty">Abrir herramientas de mi área</button></section>
+
+</dialog>
+<dialog id="nick-window" class="app-window" aria-labelledby="nick-title">
+<header class="app-window-heading"><h2 id="nick-title">Cambiar mi nick</h2><button type="button" data-close-window aria-label="Cerrar ventana">×</button></header>
+<form class="nickname-card" id="nickname-form">
+
+<label for="nickname-input">Nick<input id="nickname-input" name="nickname" required maxlength="28" autocomplete="nickname" placeholder="Ej. Abi"></label>
+<div class="nickname-actions"><button class="button" type="submit">Guardar nick</button></div>
+<p id="nickname-status" role="status" aria-live="polite"></p>
+<small>Se usa para personalizar tu saludo.</small>
+</form>
+
+</dialog>
+<dialog id="manual-window" class="app-window" aria-labelledby="manual-title">
+<header class="app-window-heading"><h2 id="manual-title">Manual de ABITIMSS</h2><button type="button" data-close-window aria-label="Cerrar ventana">×</button></header>
+<section class="home-intro" aria-labelledby="manual-title">
+<ol>
+<li><span>1</span><p><strong>Elige tu área.</strong> Selecciona el servicio de tu guardia en «Mi área».</p></li>
+<li><span>2</span><p><strong>Abre una herramienta.</strong> Usa Prioridad de pacientes, Notas, PAE, Escalas o Alertas según lo que necesites.</p></li>
+<li><span>3</span><p><strong>Captura los datos una vez.</strong> Puedes llevar la valoración desde Prioridad hacia Notas y PAE.</p></li>
+<li><span>4</span><p><strong>Revisa y conserva el resultado.</strong> Comprueba los datos antes de guardar el informe o la guardia.</p></li>
+</ol>
+<p class="manual-note">Usa cama y datos clínicos; evita nombres y NSS. Confirma los resultados con tu valoración y los protocolos del servicio.</p>
+<dl class="manual-tools">
+<dt>Prioridad de pacientes</dt><dd>Registra cama, diagnóstico y signos vitales para consultar el orden sugerido y qué vigilar.</dd>
+<dt>Notas de enfermería</dt><dd>Prepara un borrador de la nota a partir de tu valoración.</dd>
+<dt>PAE</dt><dd>Organiza propuestas de cuidados con NANDA, NIC y NOC.</dd>
+<dt>Escalas y calculadoras</dt><dd>Consulta las herramientas generales o las de tu área.</dd>
+<dt>Alertas</dt><dd>Programa recordatorios de cuidados y la hora de regreso del break.</dd>
+</dl>
+</section>
+</dialog>
+<script src="home-windows.js?v=release28"></script>
+<script src="clinical.js">
+</script>
+<script src="basic-calculator.js">
+</script>
+<script src="app.js">
+</script>
+<script src="patient-model.js">
+</script>
+<script src="patients.js">
+</script>
+<script src="shared-context.js?v=beta1">
+</script>
+<script src="report-format.js">
+</script>
+<script src="session-state.js?v=beta2"></script>
+<script src="linked-care.js?v=beta2"></script>
+<script src="ai.js?v=beta2">
+</script>
+<script src="theme.js">
+</script>
+<script src="areas.js?v=release28"></script>
+<dialog id="nickname-gate" aria-label="Bienvenida a ABITIMSS">
+<div class="intro-stage">
+<video id="intro-video" autoplay playsinline preload="auto" poster="assets/abitimss-intro-final-diciembre.jpg" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" aria-label="Video de bienvenida de ABITIMSS con audio" src="assets/abitimss-intro-bienvenida-diciembre.mp4"></video>
+<img class="intro-poster" id="intro-poster" src="assets/abitimss-intro-final-diciembre.jpg" alt="Bienvenido(a). Selecciona tu nick para comenzar." width="464" height="688" hidden>
+<button type="button" id="intro-start" class="intro-start" aria-label="Reproducir intro" hidden></button>
+<form id="intro-name-form" hidden>
+<label class="intro-screenreader" for="intro-nickname">Elige tu nickname</label>
+<input id="intro-nickname" placeholder="Tu nick…" name="nickname" maxlength="28" required autocomplete="nickname" enterkeyhint="go" aria-describedby="intro-name-status">
+<button id="intro-continue" type="submit" aria-label="Comenzar ABITIMSS">Comenzar</button>
+<p id="intro-name-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</dialog>
+<script src="welcome.js?v=release28"></script>
+<script src="diciembre.js">
+</script>
+<script src="external-tools.js">
+</script>
+<script src="reports.js">
+</script>
+<script src="reminders.js">
+</script>
+<script src="install.js?v=install5">
+</script>
+<script src="specialty-core.js"></script>
+<script src="specialty-data.js"></script>
+<script src="specialty.js"></script>
+<script src="offline.js?v=release28">
+</script>
+<script src="usage.js?v=rating2" data-app="ABITIMSS"></script>
+</body>
+</html>

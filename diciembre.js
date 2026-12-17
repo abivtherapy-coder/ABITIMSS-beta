@@ -1,0 +1,101 @@
+'use strict';
+/* ABITIMSS · Diciembre: carátula duende, intro nuevo y bienvenida por hora.
+   Cargar después de theme.js y welcome.js. Solo actúa en diciembre. */
+(() => {
+  const now = new Date();
+  const month = Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Mexico_City', month: 'numeric' }).format(now));
+  if (month !== 12) return;
+  document.documentElement.dataset.season = 'diciembre';
+
+  // Intro temporal de diciembre: duende con lentes corregidos, voz intacta
+  const video = document.getElementById('intro-video');
+  if (video) {
+    // Solo cambiar si aún no es el intro de diciembre: reasignar el mismo src
+    // recarga el video y puede pausarlo justo cuando empieza a hablar.
+    if (!video.src.endsWith('assets/abitimss-intro-bienvenida-diciembre.mp4')) {
+      video.src = 'assets/abitimss-intro-bienvenida-diciembre.mp4';
+    }
+    video.poster = 'assets/abitimss-intro-final-diciembre.jpg';
+  }
+  const poster = document.getElementById('intro-poster');
+  if (poster && !poster.src.endsWith('assets/abitimss-intro-final-diciembre.jpg')) {
+    poster.src = 'assets/abitimss-intro-final-diciembre.jpg';
+  }
+
+
+  // Al terminar de hablar, el duende señala hacia abajo el espacio del nick
+  if (video && poster) video.addEventListener('ended', () => {
+    poster.hidden = false;
+    video.hidden = true;
+  });
+
+  // Portada: avatar duende + escena de madrugada durmiendo en su colchoncito
+  const avatar = document.querySelector('.home-avatar');
+  if (avatar) { avatar.src = 'assets/caratula-diciembre-2026.jpg'; avatar.alt = 'Duende ABITIMSS'; }
+  const sleep = document.querySelector('.home-sleep-scene');
+  if (sleep) {
+    sleep.src = 'assets/abitimss-duende-durmiendo-madrugada.jpg';
+    sleep.alt = 'Duende ABITIMSS dormido en su colchoncito inflable en un rincón del hospital';
+  }
+  const card = document.querySelector('.home-welcome');
+  if (card && !card.querySelector('.zzz')) {
+    for (const cls of ['zzz', 'zzz z2', 'zzz z3']) {
+      const z = document.createElement('span');
+      z.className = cls; z.textContent = 'Z'; z.setAttribute('aria-hidden', 'true');
+      card.appendChild(z);
+    }
+  }
+
+  // Bienvenida según la hora en que se abre la app (America/Mexico_City)
+  const greeting = document.getElementById('home-greeting');
+  const message = document.getElementById('home-guard-message');
+  const season = document.getElementById('portal-theme');
+  if (season) season.textContent = '🎄 ¡Feliz Navidad!';
+  let sleepTimer;
+  const applyGreeting = () => {
+    const hour = Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Mexico_City', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
+    const nick = (() => { try { return (localStorage.getItem('abitimss:nickname') || '').trim(); } catch { return ''; } })();
+    const name = nick ? `, ${nick}` : '';
+    if (!card || !greeting || !message) return;
+    clearTimeout(sleepTimer);
+    card.classList.remove('is-madrugada', 'is-sleeping');
+    if (hour >= 6 && hour < 12) {
+      greeting.textContent = `Buenos días${name}`;
+      message.innerHTML = 'Comencemos<br>la guardia. 🎄';
+    } else if (hour >= 12 && hour < 19) {
+      greeting.textContent = `Buenas tardes${name}`;
+      message.innerHTML = 'Estoy contigo<br>esta tarde. 🎄';
+    } else if (hour >= 19 || hour < 1) {
+      greeting.textContent = `Buenas noches${name}`;
+      message.innerHTML = 'Contigo en<br>cada guardia. 🎄';
+    } else { // 1:00–5:59 am · guardia nocturna: a leer un ratito 😴
+      greeting.textContent = `¿Cómo va tu guardia${name}?`;
+      message.innerHTML = '¿Ya te fuiste a leer<br>un ratito? 😴';
+      card.classList.add('is-madrugada');
+      sleepTimer = setTimeout(() => card.classList.add('is-sleeping'), 2600);
+    }
+  };
+  applyGreeting();
+  // welcome.js reaplica su saludo genérico al guardar el nick (madrugada
+  // solo hasta las 5); reaplicar el de diciembre después para que la
+  // escena 1–6 am y los mensajes por hora no se pierdan al entrar.
+  for (const id of ['intro-name-form', 'nickname-form']) {
+    document.getElementById(id)?.addEventListener('submit', () => setTimeout(applyGreeting, 0));
+  }
+
+  // Nieve suave en todas las pantallas
+  if (!document.querySelector('.nieve-diciembre')) {
+    const snow = document.createElement('div');
+    snow.className = 'nieve-diciembre'; snow.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 36; i++) {
+      const f = document.createElement('i');
+      f.textContent = '❄';
+      f.style.left = `${Math.random() * 100}%`;
+      f.style.fontSize = `${8 + Math.random() * 10}px`;
+      f.style.animationDuration = `${9 + Math.random() * 10}s`;
+      f.style.animationDelay = `${-Math.random() * 14}s`;
+      snow.appendChild(f);
+    }
+    document.body.appendChild(snow);
+  }
+})();

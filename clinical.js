@@ -1,0 +1,20 @@
+(function(root){
+ const fail=message=>({ok:false,title:'Sin resultado',detail:message});
+ const good=(title,detail)=>({ok:true,title,detail});
+ function evaluate(id,v){
+ if(v.some(x=>x===''||x===null||x===undefined))return fail('Completa todos los campos para calcular.');
+ if(id==='g'&&v.includes('NT'))return fail(`Componentes: O${v[0]} · V${v[1]} · M${v[2]}. No se calcula total si hay un componente no evaluable.`);
+ const n=v.map(Number);if(n.some(x=>!Number.isFinite(x)))return fail('Ingresa valores numéricos válidos.');
+ const sum=()=>n.reduce((a,b)=>a+b,0);
+ if(id==='imc'){let [peso,estaturaCm]=n;if(peso<=0||estaturaCm<50||estaturaCm>250)return fail('Ingresa un peso mayor que 0 y una estatura entre 50 y 250 cm.');let metros=estaturaCm/100,imc=peso/(metros*metros);if(!Number.isFinite(imc))return fail('Valores fuera del rango de cálculo.');let categoria=imc<18.5?'Bajo peso':imc<25?'Intervalo habitual':imc<30?'Sobrepeso':imc<35?'Obesidad clase I':imc<40?'Obesidad clase II':'Obesidad clase III';return good(`IMC ${imc.toFixed(1)} kg/m²`,`${categoria}. Peso ${peso} kg · Estatura ${estaturaCm} cm. Interpreta el resultado dentro de la valoración clínica integral.`);}
+ if(id==='g'){if(n.some((x,i)=>!Number.isInteger(x)||x<1||x>[4,5,6][i]))return fail('Revisa los componentes.');return good(`${sum()} / 15`,`O${n[0]} · V${n[1]} · M${n[2]}. Documenta los componentes y el contexto clínico.`);}
+ if(id==='r'){if(!Number.isInteger(n[0])||n[0]<1||n[0]>6)return fail('Selecciona un nivel válido.');return good(`Ramsay ${n[0]}`,['','Agitación o inquietud.','Tranquilo, orientado y colaborador.','Responde solo a órdenes.','Responde con rapidez al toque glabelar o sonido intenso.','Respuesta tardía a esos estímulos.','No responde a esos estímulos.'][n[0]]);}
+ if(id==='b'){if(n.some((x,i)=>!Number.isInteger(x)||x<1||x>(i===5?3:4)))return fail('Revisa los seis rubros.');let t=sum();return good(`${t} / 23`,t<=9?'Riesgo muy alto':t<=12?'Riesgo alto':t<=14?'Riesgo moderado':t<=18?'Riesgo leve':'Sin riesgo según el punto de corte; considerar otros factores clínicos.');}
+ if(id==='m'){if(n.some((x,i)=>![[0,25],[0,15],[0,15,30],[0,20],[0,10,20],[0,15]][i].includes(x)))return fail('Revisa los seis rubros.');let t=sum();return good(`${t} puntos`,t>=45?'Riesgo alto de caídas':t>=25?'Riesgo moderado de caídas':'Riesgo bajo de caídas');}
+ if(id==='iv'){let [vol,h,f]=n;if(vol<=0||h<=0||![10,15,20,60].includes(f))return fail('El volumen y el tiempo deben ser mayores que 0; confirma el factor del equipo.');let rate=vol/h,drip=vol*f/(h*60);if(!Number.isFinite(rate)||!Number.isFinite(drip))return fail('Valores fuera del rango de cálculo.');return good(`${rate.toFixed(1)} mL/h`,`${Math.round(drip)} gotas/min (${drip.toFixed(1)} sin redondear). Factor ${f} gotas/mL.`);}
+ if(id==='p'){let [w,h,temp,c,fever,vma]=n;if(w<=0||h<=0||h>24||temp<30||temp>45||c<=0||fever<0||vma<0)return fail('Revisa peso y coeficiente (>0), horas (>0 y ≤24), temperatura (30–45 °C) y ajustes (≥0).');let base=w*h*c,ft=base*(fever/100)*Math.max(0,temp-37.8),vm=base*vma/100,total=base+ft+vm;if(!Number.isFinite(total))return fail('Valores fuera del rango de cálculo.');return good(`${total.toFixed(0)} mL estimados`,`Base ${base.toFixed(1)} mL + temperatura ${ft.toFixed(1)} mL + VMA ${vm.toFixed(1)} mL · ${h} h. Coeficiente ${c} mL/kg/h; fiebre ${fever}%/°C sobre 37.8; VMA ${vma}%. Parámetros de protocolo, no universales.`);}
+ if(id==='pam'){let [s,d]=n;if(s<=0||d<=0||s<d)return fail('Ambas presiones deben ser mayores que 0 y la sistólica debe ser ≥ diastólica.');let p=(s+2*d)/3;if(!Number.isFinite(p))return fail('Valores fuera del rango de cálculo.');return good(`${p.toFixed(1)} mmHg`,`${p<65?'Por debajo de 65 mmHg; requiere valoración en contexto.':'El valor aislado no garantiza perfusión adecuada.'} En adultos con choque séptico y vasopresores, 65 mmHg es una meta inicial; individualizar.`);}
+ return fail('Herramienta desconocida.');
+ }
+ root.ABITClinical={evaluate};if(typeof module!=='undefined')module.exports={evaluate};
+})(typeof window!=='undefined'?window:globalThis);
