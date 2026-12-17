@@ -61,14 +61,10 @@
 
   // Portada: avatar duende + escena de madrugada durmiendo en su colchoncito
   const avatar = document.querySelector('.home-avatar');
-  if (avatar && !document.querySelector('.duende-en-movimiento')) {
-    const elf = document.createElement('video');
-    elf.className = 'duende-en-movimiento';
-    elf.src = 'intro.mp4';
-    elf.autoplay = true; elf.loop = true; elf.muted = true;
-    elf.playsInline = true; elf.setAttribute('aria-label', 'Duende ABITIMSS en movimiento');
-    avatar.replaceWith(elf);
-    elf.play().catch(() => {});
+  if (avatar && (window.ABITIMSS_DIC||{}).duende) {
+    avatar.src = window.ABITIMSS_DIC.duende;
+    avatar.alt = 'Duende ABITIMSS en primer plano';
+    avatar.classList.add('duende-primer-plano');
   }
   const sleep = document.querySelector('.home-sleep-scene');
   if (sleep) {
