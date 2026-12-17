@@ -239,3 +239,13 @@ html[data-season="diciembre"] .home-season{
 /* Herramientas: resplandor suave, sin borrosidad */
 html[data-season="diciembre"] .home-section-heading h2{
   color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.75),0 0 10px rgba(255,255,255,.35)!important}
+
+/* Acceso Nick centrado y completo en pantalla, sin recortes */
+html[data-season="diciembre"] .intro-stage.is-final #intro-name-form{
+  position:absolute!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;bottom:4%!important;
+  width:min(82vw,300px)!important;max-width:300px!important;
+  margin:0!important;box-sizing:border-box!important;z-index:8}
+html[data-season="diciembre"] .intro-stage.is-final #intro-nickname,
+html[data-season="diciembre"] .intro-stage.is-final #intro-continue{
+  width:100%!important;box-sizing:border-box!important}
