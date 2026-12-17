@@ -249,3 +249,4 @@ html[data-season="diciembre"] .intro-stage.is-final #intro-name-form{
 html[data-season="diciembre"] .intro-stage.is-final #intro-nickname,
 html[data-season="diciembre"] .intro-stage.is-final #intro-continue{
   width:100%!important;box-sizing:border-box!important}
+@keyframes intro-nick-sube{from{opacity:0;transform:translate(-50%,26px)}to{opacity:1;transform:translate(-50%,0)}}
