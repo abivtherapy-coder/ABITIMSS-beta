@@ -291,3 +291,8 @@ html[data-season="diciembre"] .duende-primer-plano{
   55%{transform:translateY(0) rotate(-2.4deg) scale(1.02)}
   75%{transform:translateY(-6px) rotate(1.2deg)}}
 html[data-season="diciembre"] .home-welcome.is-sleeping .duende-primer-plano{opacity:0}
+@keyframes duende-juega{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  30%{transform:translateY(-18px) rotate(3.5deg)}
+  55%{transform:translateY(0) rotate(-4deg) scale(1.04)}
+  75%{transform:translateY(-12px) rotate(2.5deg)}}
