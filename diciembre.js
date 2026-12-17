@@ -20,10 +20,7 @@
   if (video) {
     // Solo cambiar si aún no es el intro de diciembre: reasignar el mismo src
     // recarga el video y puede pausarlo justo cuando empieza a hablar.
-    if ((window.ABITIMSS_DIC||{}).video && !video.src.startsWith('data:')) {
-      video.src = window.ABITIMSS_DIC.video;
-      video.load();
-    }
+    if (!video.src.endsWith('/intro.mp4')) { video.src = 'intro.mp4'; video.load(); }
     video.poster = (window.ABITIMSS_DIC||{}).final || 'assets/abitimss-intro-final-diciembre.jpg';
   }
   const poster = document.getElementById('intro-poster');
@@ -53,7 +50,8 @@
     startBtn.addEventListener('click', () => { video.muted = false; video.play().catch(showAccess); });
   }
   // Red de seguridad: si el video no termina en 15 s, mostrar el acceso.
-  setTimeout(() => { if (video && !video.ended && video.paused) showAccess(); }, 15000);
+  setTimeout(() => { if (video && !video.ended) showAccess(); }, 14000);
+  video?.addEventListener('error', showAccess);
 
   // Al terminar de hablar, el duende señala hacia abajo el espacio del nick
   if (video && poster) video.addEventListener('ended', () => {
