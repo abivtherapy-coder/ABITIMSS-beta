@@ -174,3 +174,25 @@ html[data-season="diciembre"] .tool-card span{
 html[data-season="diciembre"] .abitimss-header-logo{
   width:56px!important;height:56px!important;max-width:56px!important;max-height:56px!important;
   object-fit:contain!important;flex:0 0 auto}
+
+/* Todo texto directo sobre rojo: blanco con resplandor */
+html[data-season="diciembre"] main h2,
+html[data-season="diciembre"] main h3,
+html[data-season="diciembre"] .biometrimss-access,
+html[data-season="diciembre"] .biometrimss-access span,
+html[data-season="diciembre"] .home-season,
+html[data-season="diciembre"] #portal-theme,
+html[data-season="diciembre"] .setup-link,
+html[data-season="diciembre"] footer,
+html[data-season="diciembre"] footer *,
+html[data-season="diciembre"] .app-footer,
+html[data-season="diciembre"] .app-footer *{
+  color:#fff!important;
+  text-shadow:0 0 6px rgba(255,255,255,.85),0 0 16px rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.7)!important;
+}
+html[data-season="diciembre"] main > section > p,
+html[data-season="diciembre"] main > p,
+html[data-season="diciembre"] .ai-status,
+html[data-season="diciembre"] .status-line{
+  color:#fff!important;text-shadow:0 0 8px rgba(255,255,255,.6),0 2px 4px rgba(0,0,0,.7)!important;
+}
