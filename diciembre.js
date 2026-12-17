@@ -6,7 +6,7 @@
   const month = Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Mexico_City', month: 'numeric' }).format(now));
   if (month !== 12) return;
   document.documentElement.dataset.season = 'diciembre';
-  if ((window.ABITIMSS_DIC||{}).hero) document.documentElement.style.setProperty('--caratula-diciembre', `url("${window.ABITIMSS_DIC.hero}")`);
+  if ((window.ABITIMSS_DIC||{}).escenario) document.documentElement.style.setProperty('--escenario-diciembre', `url("${window.ABITIMSS_DIC.escenario}")`);
 
   // Logo acordado: la A verde/dorada con estetoscopio de la carátula opción A
   const headerLogo = document.querySelector('.abitimss-header-logo');

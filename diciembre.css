@@ -253,3 +253,23 @@ html[data-season="diciembre"] .intro-stage.is-final #intro-nickname,
 html[data-season="diciembre"] .intro-stage.is-final #intro-continue{
   width:100%!important;box-sizing:border-box!important}
 @keyframes intro-nick-sube{from{opacity:0;transform:translate(-50%,26px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Escenario navideño de fondo + duende animado en primer plano */
+html[data-season="diciembre"] .home-welcome{
+  background-image:var(--escenario-diciembre)!important;
+  background-size:cover!important;background-position:center right!important;
+  background-color:#450a0a!important}
+html[data-season="diciembre"] .duende-en-movimiento{
+  border:none!important;box-shadow:none!important;border-radius:0!important;
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 72% 82% at 42% 50%,#000 55%,transparent 98%);
+  mask-image:radial-gradient(ellipse 72% 82% at 42% 50%,#000 55%,transparent 98%);
+  object-position:22% 50%!important}
+/* Letras variadas navideñas */
+html[data-season="diciembre"] .home-eyebrow{color:#f5c542!important}
+html[data-season="diciembre"] #home-greeting{color:#fff7e0!important;
+  text-shadow:0 0 10px rgba(245,197,66,.75),0 2px 6px rgba(0,0,0,.75)!important}
+html[data-season="diciembre"] .home-tagline{color:#a7f3d0!important;
+  text-shadow:0 0 10px rgba(52,211,153,.65),0 2px 6px rgba(0,0,0,.75)!important}
+html[data-season="diciembre"] .home-description{color:#ffe4e6!important}
+html[data-season="diciembre"] .home-status{color:#bae6fd!important}
