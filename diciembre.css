@@ -139,3 +139,33 @@ html[data-season="diciembre"] .abitimss-header-logo{
 html[data-season="diciembre"] .duende-en-movimiento{
   width:100%;max-width:230px;aspect-ratio:9/14;object-fit:cover;
   border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+
+/* Letras claras con resplandor blanco sobre fondo rojo oscuro */
+html[data-season="diciembre"] body{color:#fff}
+html[data-season="diciembre"] h1,
+html[data-season="diciembre"] h2,
+html[data-season="diciembre"] h3,
+html[data-season="diciembre"] .home-greeting,
+html[data-season="diciembre"] .home-guard-message,
+html[data-season="diciembre"] .section-title,
+html[data-season="diciembre"] .card-title{
+  color:#fff!important;
+  text-shadow:0 0 6px rgba(255,255,255,.85),0 0 18px rgba(255,255,255,.55),0 2px 4px rgba(0,0,0,.65);
+}
+html[data-season="diciembre"] p,
+html[data-season="diciembre"] span,
+html[data-season="diciembre"] label,
+html[data-season="diciembre"] li,
+html[data-season="diciembre"] small{
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
+}
+/* Tarjetas claras conservan texto oscuro legible, sin resplandor */
+html[data-season="diciembre"] .card p,
+html[data-season="diciembre"] .card span,
+html[data-season="diciembre"] .card label,
+html[data-season="diciembre"] .card li,
+html[data-season="diciembre"] .card small,
+html[data-season="diciembre"] .tool-card p,
+html[data-season="diciembre"] .tool-card span{
+  text-shadow:none;
+}
