@@ -235,3 +235,7 @@ html[data-season="diciembre"] .home-season{
   color:#fff!important;background:rgba(255,255,255,.16);
   border:1px solid rgba(255,255,255,.55);
   text-shadow:0 0 8px rgba(255,255,255,.8)!important}
+
+/* Herramientas: resplandor suave, sin borrosidad */
+html[data-season="diciembre"] .home-section-heading h2{
+  color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.75),0 0 10px rgba(255,255,255,.35)!important}
