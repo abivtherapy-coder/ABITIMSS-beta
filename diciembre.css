@@ -210,3 +210,28 @@ html[data-season="diciembre"] #theme-symbols,
 html[data-season="diciembre"] #portal-date{
   color:#fff!important;
   text-shadow:0 0 6px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.55),0 2px 4px rgba(0,0,0,.7)!important}
+
+/* Recuadro de bienvenida rediseñado: fondo rojo liso, nieve, duende en
+   movimiento sin imagen sobre imagen, letras blancas con resplandor */
+html[data-season="diciembre"] .home-welcome{
+  background:linear-gradient(165deg,#b91c1c 0%,#7f1d1d 55%,#450a0a 100%)!important;
+  background-image:none!important;border:2px solid rgba(245,197,66,.55);
+  border-radius:26px;box-shadow:0 18px 44px rgba(0,0,0,.45);overflow:hidden}
+html[data-season="diciembre"] .home-welcome-body{
+  display:flex;align-items:center;gap:14px}
+html[data-season="diciembre"] .home-welcome-copy{flex:1 1 auto;min-width:0}
+html[data-season="diciembre"] .duende-en-movimiento{
+  flex:0 0 42%;width:42%;max-width:190px;aspect-ratio:9/13;
+  object-fit:cover;object-position:28% 50%;
+  border-radius:20px;border:2px solid rgba(245,197,66,.7);
+  box-shadow:0 12px 30px rgba(0,0,0,.5)}
+html[data-season="diciembre"] .home-eyebrow,
+html[data-season="diciembre"] .home-tagline,
+html[data-season="diciembre"] .home-description,
+html[data-season="diciembre"] .home-status{
+  color:#fff!important;
+  text-shadow:0 0 6px rgba(255,255,255,.8),0 2px 5px rgba(0,0,0,.7)!important}
+html[data-season="diciembre"] .home-season{
+  color:#fff!important;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.55);
+  text-shadow:0 0 8px rgba(255,255,255,.8)!important}
