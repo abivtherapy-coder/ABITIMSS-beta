@@ -273,6 +273,11 @@ html[data-season="diciembre"] .home-tagline{color:#a7f3d0!important;
   text-shadow:0 0 10px rgba(52,211,153,.65),0 2px 6px rgba(0,0,0,.75)!important}
 html[data-season="diciembre"] .home-description{color:#ffe4e6!important}
 html[data-season="diciembre"] .home-status{color:#bae6fd!important}
+/* 1–6 am: el duende despierto se retira y queda solo el dormido
+   roncando (escena + Zzz), sin dos duendes a la vez */
+html[data-season="diciembre"] .duende-en-movimiento{transition:opacity 2.5s ease}
+html[data-season="diciembre"] .home-welcome.is-sleeping .duende-en-movimiento{
+  opacity:0!important;pointer-events:none}
 
 /* Duende recortado en primer plano, animado, sin recuadro */
 html[data-season="diciembre"] .duende-primer-plano{
