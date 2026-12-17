@@ -10,7 +10,7 @@
 
   // Logo acordado: la A verde/dorada con estetoscopio de la carátula opción A
   const headerLogo = document.querySelector('.abitimss-header-logo');
-  if (headerLogo && (window.ABITIMSS_DIC||{}).logo) headerLogo.src = window.ABITIMSS_DIC.logo;
+  if (headerLogo && (window.ABITIMSS_DIC||{}).logoTransparente) headerLogo.src = window.ABITIMSS_DIC.logoTransparente;
   document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(l => {
     if ((window.ABITIMSS_DIC||{}).logo) l.href = window.ABITIMSS_DIC.logo;
   });
@@ -37,17 +37,17 @@
     if (introForm) introForm.hidden = false;
     document.querySelector('.intro-stage')?.classList.add('is-final');
   };
-  if (video && startBtn) {
-    const paintStart = () => {
-      if (!video.paused || video.ended) { startBtn.hidden = true; return; }
-      startBtn.hidden = false;
-      startBtn.textContent = '▶ Reproducir intro';
-    };
-    video.addEventListener('pause', paintStart);
-    video.addEventListener('playing', paintStart);
-    video.addEventListener('error', () => { paintStart(); });
-    setTimeout(paintStart, 800);
-    startBtn.addEventListener('click', () => { video.muted = false; video.play().catch(showAccess); });
+  if (video) {
+    if (startBtn) startBtn.hidden = true;
+    video.muted = false;
+    const tryPlay = () => video.play().catch(() => {
+      video.muted = true;
+      video.play().catch(() => {});
+      const unmute = () => { video.muted = false; };
+      document.addEventListener('pointerdown', unmute, { once: true });
+    });
+    if (video.readyState >= 2) tryPlay();
+    else video.addEventListener('canplay', tryPlay, { once: true });
   }
   // Red de seguridad: si el video no termina en 15 s, mostrar el acceso.
   setTimeout(() => { if (video && !video.ended) showAccess(); }, 14000);
@@ -61,7 +61,15 @@
 
   // Portada: avatar duende + escena de madrugada durmiendo en su colchoncito
   const avatar = document.querySelector('.home-avatar');
-  if (avatar) { avatar.src = (window.ABITIMSS_DIC||{}).cover || 'assets/caratula-diciembre-2026.jpg'; avatar.alt = 'Duende ABITIMSS'; }
+  if (avatar && !document.querySelector('.duende-en-movimiento')) {
+    const elf = document.createElement('video');
+    elf.className = 'duende-en-movimiento';
+    elf.src = 'intro.mp4';
+    elf.autoplay = true; elf.loop = true; elf.muted = true;
+    elf.playsInline = true; elf.setAttribute('aria-label', 'Duende ABITIMSS en movimiento');
+    avatar.replaceWith(elf);
+    elf.play().catch(() => {});
+  }
   const sleep = document.querySelector('.home-sleep-scene');
   if (sleep) {
     sleep.src = (window.ABITIMSS_DIC||{}).sleep || 'assets/abitimss-duende-durmiendo-madrugada.jpg';

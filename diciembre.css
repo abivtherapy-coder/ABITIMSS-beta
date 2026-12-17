@@ -117,3 +117,25 @@ html[data-season="diciembre"] .intro-start{
   box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer;
 }
 html[data-season="diciembre"] .intro-start[hidden]{display:none}
+
+/* Ajustes pedidos por Abix 2026-12-16 noche */
+/* Sin botón rojo de reproducir: autoplay automático */
+html[data-season="diciembre"] .intro-start{display:none!important}
+/* Nick + Comenzar más pequeños */
+html[data-season="diciembre"] .intro-stage.is-final #intro-name-form{
+  max-width:300px;padding:10px 12px;border-radius:16px;gap:6px}
+html[data-season="diciembre"] .intro-stage.is-final #intro-nickname{
+  padding:8px 12px;font-size:15px;border-radius:12px}
+html[data-season="diciembre"] .intro-stage.is-final #intro-continue{
+  padding:8px 18px;font-size:16px;border-radius:12px}
+/* Fondo rojo para que los copitos de nieve luzcan */
+html[data-season="diciembre"] body{
+  background:linear-gradient(180deg,#991b1b 0%,#7f1d1d 45%,#450a0a 100%)!important}
+html[data-season="diciembre"] .nieve-diciembre i{color:#fff;opacity:.95;text-shadow:0 0 6px rgba(255,255,255,.9)}
+/* Icono ABITIMSS sin fondo, tamaño como la B de BiometrIMSS */
+html[data-season="diciembre"] .abitimss-header-logo{
+  width:64px;height:64px;object-fit:contain;background:transparent;border-radius:0;box-shadow:none}
+/* Duende en movimiento en el recuadro de enmedio */
+html[data-season="diciembre"] .duende-en-movimiento{
+  width:100%;max-width:230px;aspect-ratio:9/14;object-fit:cover;
+  border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
