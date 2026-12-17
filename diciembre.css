@@ -35,7 +35,7 @@ html[data-season="diciembre"] .biometrimss-access{color:#8a5a12!important;font-w
 html[data-season="diciembre"] .home-welcome{
   background:
     linear-gradient(90deg,#04150fd9 0%,#06231a99 46%,#06231a14 82%),
-    url("assets/caratula-diciembre-hero.jpg") center right/cover no-repeat,
+    var(--caratula-diciembre,url("assets/caratula-diciembre-hero.jpg")) center right/cover no-repeat,
     linear-gradient(125deg,#06231a,#0b6e4f);
   border:1px solid #d9b45b66;
   box-shadow:0 14px 34px #06231a33;

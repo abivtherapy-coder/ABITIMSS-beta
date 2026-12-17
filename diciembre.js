@@ -6,6 +6,7 @@
   const month = Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Mexico_City', month: 'numeric' }).format(now));
   if (month !== 12) return;
   document.documentElement.dataset.season = 'diciembre';
+  if ((window.ABITIMSS_DIC||{}).hero) document.documentElement.style.setProperty('--caratula-diciembre', `url("${window.ABITIMSS_DIC.hero}")`);
 
   // Intro temporal de diciembre: duende con lentes corregidos, voz intacta
   const video = document.getElementById('intro-video');
@@ -13,13 +14,13 @@
     // Solo cambiar si aún no es el intro de diciembre: reasignar el mismo src
     // recarga el video y puede pausarlo justo cuando empieza a hablar.
     if (!video.src.endsWith('assets/abitimss-intro-bienvenida-diciembre.mp4')) {
-      video.src = 'assets/abitimss-intro-bienvenida-diciembre.mp4';
+      video.src = (window.ABITIMSS_DIC||{}).video || 'assets/abitimss-intro-bienvenida-diciembre.mp4';
     }
-    video.poster = 'assets/abitimss-intro-final-diciembre.jpg';
+    video.poster = (window.ABITIMSS_DIC||{}).final || 'assets/abitimss-intro-final-diciembre.jpg';
   }
   const poster = document.getElementById('intro-poster');
   if (poster && !poster.src.endsWith('assets/abitimss-intro-final-diciembre.jpg')) {
-    poster.src = 'assets/abitimss-intro-final-diciembre.jpg';
+    poster.src = (window.ABITIMSS_DIC||{}).final || 'assets/abitimss-intro-final-diciembre.jpg';
   }
 
 
@@ -31,10 +32,10 @@
 
   // Portada: avatar duende + escena de madrugada durmiendo en su colchoncito
   const avatar = document.querySelector('.home-avatar');
-  if (avatar) { avatar.src = 'assets/caratula-diciembre-2026.jpg'; avatar.alt = 'Duende ABITIMSS'; }
+  if (avatar) { avatar.src = (window.ABITIMSS_DIC||{}).cover || 'assets/caratula-diciembre-2026.jpg'; avatar.alt = 'Duende ABITIMSS'; }
   const sleep = document.querySelector('.home-sleep-scene');
   if (sleep) {
-    sleep.src = 'assets/abitimss-duende-durmiendo-madrugada.jpg';
+    sleep.src = (window.ABITIMSS_DIC||{}).sleep || 'assets/abitimss-duende-durmiendo-madrugada.jpg';
     sleep.alt = 'Duende ABITIMSS dormido en su colchoncito inflable en un rincón del hospital';
   }
   const card = document.querySelector('.home-welcome');
