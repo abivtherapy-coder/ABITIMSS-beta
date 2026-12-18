@@ -1,6 +1,6 @@
-#nickname-gate{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#063f32;overflow:auto;color:#fff}
-#nickname-gate::backdrop{background:#063f32}
-.intro-stage{position:relative;width:min(100%,67.44186svh);aspect-ratio:464/688;margin:max(0px,calc((100svh - 148.27586vw)/2)) auto 0;background:#063f32;overflow:hidden;isolation:isolate}
+#nickname-gate{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#1a0505;overflow:auto;color:#fff}
+#nickname-gate::backdrop{background:#1a0505}
+.intro-stage{position:relative;width:min(100%,67.44186svh);aspect-ratio:464/688;margin:max(0px,calc((100svh - 148.27586vw)/2)) auto 0;background:#1a0505;overflow:hidden;isolation:isolate}
 .intro-stage>video,.intro-stage>.intro-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .intro-stage [hidden]{display:none!important}
 #intro-name-form{position:absolute;inset:0;margin:0;padding:0;border:0;background:transparent}
@@ -17,7 +17,7 @@
 @keyframes intro-form-reveal{from{opacity:0}to{opacity:1}}
 
 /* Full-screen video; the transparent activation surface keeps the intro clean. */
-#nickname-gate{overflow:hidden;background:#063f32}
+#nickname-gate{overflow:hidden;background:#1a0505}
 .intro-stage{position:absolute;left:50%;top:50%;width:max(100vw,67.44186dvh);height:max(100dvh,148.27586vw);aspect-ratio:464/688;margin:0;transform:translate(-50%,-50%)}
 .intro-start{position:fixed;inset:0;left:0;right:0;top:0;bottom:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:transparent;font-size:0;box-shadow:none;outline:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .intro-start:focus-visible{outline:0}

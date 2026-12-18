@@ -50,8 +50,8 @@
     if (video.readyState >= 2) tryPlay();
     else video.addEventListener('canplay', tryPlay, { once: true });
   }
-  // Red de seguridad: si el video no termina en 15 s, mostrar el acceso.
-  setTimeout(() => { if (video && !video.ended) showAccess(); }, 14000);
+  // Red de seguridad: si el video no termina en 7 s, mostrar el acceso.
+  setTimeout(() => { if (video && !video.ended) showAccess(); }, 7000);
   video?.addEventListener('error', showAccess);
 
   // Al terminar de hablar, el duende señala hacia abajo el espacio del nick
@@ -70,7 +70,7 @@
   const sleep = document.querySelector('.home-sleep-scene');
   if (sleep) {
     sleep.src = (window.ABITIMSS_DIC||{}).sleep || 'assets/abitimss-duende-durmiendo-madrugada.jpg';
-    sleep.alt = 'Duende ABITIMSS dormido en su colchoncito inflable en un rincón del hospital';
+    sleep.alt = 'Duende ABITIMSS dormido en su colchoncito inflable en un rincón del hospital'; sleep.hidden = true;
   }
   const card = document.querySelector('.home-welcome');
   if (card && !card.querySelector('.zzz')) {
