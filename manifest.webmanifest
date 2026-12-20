@@ -2,8 +2,8 @@
   "name": "ABITIMSS BETA · Diciembre",
   "short_name": "ABITIMSS BETA",
   "description": "Prioridad de pacientes, notas, PAE, escalas y calculadoras de enfermería.",
-  "start_url": "#home",
-  "scope": ".",
+  "start_url": "./#home",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#064e3b",
   "theme_color": "#064e3b",
@@ -26,5 +26,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./"
 }
