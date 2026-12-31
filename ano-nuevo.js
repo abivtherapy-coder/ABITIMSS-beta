@@ -30,3 +30,4 @@ document.body.classList.add('abitimss-listo');
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 document.querySelectorAll('img[src^="assets/"]').forEach(i=>i.src='https://abitimss.abisaij030.chatgpt.site/'+i.getAttribute('src'));
+const v=document.getElementById('intro-video'); if(v){const img=document.createElement('img');img.src=(window.ABITIMSS_DIC&&ABITIMSS_DIC.final)||'';img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';v.replaceWith(img);}
