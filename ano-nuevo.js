@@ -28,4 +28,4 @@ document.body.classList.add('abitimss-listo');
   if (v) { v.muted=true; v.play().catch(()=>{}); }
 })();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
-setTimeout(()=>{const grid=document.querySelector('.home-actions');if(grid&&!grid.querySelector('[data-sbar]')){const b=document.createElement('button');b.className='home-action';b.dataset.sbar='1';b.innerHTML='<span class="home-action-copy"><strong>🔗 Enlace SBAR</strong><span>Entrega de turno</span></span><span class="home-action-arrow">›</span>';b.onclick=()=>location.href='sbar.html';grid.appendChild(b);}},800);
+
