@@ -22,3 +22,8 @@ document.body.classList.add('abitimss-listo');
     localStorage.setItem('abitimss:nickname',nick);
     if(gate&&gate.open)gate.close(); location.hash='#home';});
 })();
+(() => { const g=document.getElementById('nickname-gate');
+  if (g && !g.open) { try{g.showModal()}catch(e){g.setAttribute('open','')} }
+  const v=document.getElementById('intro-video');
+  if (v) { v.muted=true; v.play().catch(()=>{}); }
+})();
