@@ -51,7 +51,7 @@
     else video.addEventListener('canplay', tryPlay, { once: true });
   }
   // Red de seguridad: si el video no termina en 7 s, mostrar el acceso.
-  setTimeout(() => { if (video && !video.ended) showAccess(); }, 7000);
+  setTimeout(() => { if (video && !video.ended) showAccess(); }, 3000);
   video?.addEventListener('error', showAccess);
 
   // Al terminar de hablar, el duende señala hacia abajo el espacio del nick
