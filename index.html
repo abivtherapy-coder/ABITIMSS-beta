@@ -7,40 +7,30 @@
 <meta name="description" content="ABITIMSS: planes de cuidados, notas, priorización y calculadoras de enfermería.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ABITIMSS BETA · Año Nuevo 🎆</title>
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<style>
-/* Carga limpia: portada a pantalla completa desde el primer instante */
-html,body{background:#1a0505!important;margin:0}
-
-body.abitimss-listo>*{visibility:visible}
-#nickname-gate{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:#1a0505!important;overflow:hidden!important;z-index:9999}
-#nickname-gate::backdrop{background:#1a0505}
-.intro-stage{position:absolute;inset:0;background:#1a0505}
-#intro-video,#intro-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-</style>
+<title>ABITIMSS · Tu asistente de enfermería</title>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/abitimss-icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/abitimss-icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home.css?v=release28">
+<link rel="stylesheet" href="intro.css?v=release28">
 <link rel="stylesheet" href="enhancements.css?v=release28">
 <link rel="stylesheet" href="specialty.css">
-<link rel="stylesheet" href="ano-nuevo.css?v=portal14">
-</head>
+<link rel="stylesheet" href="ano-nuevo.css?v=oficial1"></head>
 <body>
 <div class="connection-banner" id="connection-banner" hidden role="status">Sin internet · Las herramientas offline siguen disponibles</div>
-<div class="update-banner" id="update-banner" hidden role="status" aria-live="polite"><img src="icon-192.png" alt="Logo oficial ABITIMSS" width="192" height="192"><div><strong>ACTUALIZA TU APP</strong><span>Hay una nueva versión disponible. Conserva tu avance al actualizar.</span></div><button type="button" id="update-now">Actualizar ahora</button></div>
+<div class="update-banner" id="update-banner" hidden role="status" aria-live="polite"><img src="assets/abitimss-logo-transparent.png" alt="ABITIMSS" width="1627" height="967"><div><strong>ACTUALIZA TU APP</strong><span>Hay una nueva versión disponible. Conserva tu avance al actualizar.</span></div><button type="button" id="update-now">Actualizar ahora</button></div>
 <main>
 
 <header class="topbar theme-header">
 <a href="#home" class="portal-brand" data-open="home" aria-label="ABITIMSS · Inicio">
-<img class="abitimss-header-logo" src="icon-192.png" alt="Logo oficial ABITIMSS" width="192" height="192">
+<img class="abitimss-header-logo" src="assets/abitimss-logo-transparent.png" alt="ABITIMSS · Cofia y libro" width="1627" height="967">
 </a>
 <div class="theme-header-art">
 <strong id="month-name">Tema del mes</strong>
 <span aria-hidden="true" id="theme-symbols">✦</span>
 </div>
-<a class="biometrimss-access" href="https://abivtherapy-coder.github.io/BiometrIMSS/" aria-label="Abrir BIOMETRIMSS"><img src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-logo.png" alt="" width="36" height="36"><span>BIOMETRIMSS ↗</span></a>
+<a class="biometrimss-access" href="https://abivtherapy-coder.github.io/BiometrIMSS/" aria-label="Abrir BIOMETRIMSS"><img src="assets/biometrimss-logo.png" alt="" width="36" height="36"><span>BIOMETRIMSS ↗</span></a>
 </header>
 <nav class="module-nav" aria-label="Apartados principales">
 <button data-open="home">Inicio</button>
@@ -67,9 +57,9 @@ body.abitimss-listo>*{visibility:visible}
 <p class="home-tagline" id="home-guard-message">Contigo en<br>cada guardia.</p>
 <p class="home-description">Apoyo para organizar pacientes, elaborar notas, preparar planes de cuidados y consultar escalas y cálculos de enfermería.</p>
 </div>
-<img class="home-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Avatar de ABITIMSS" width="1136" height="1360" fetchpriority="high">
+<img class="home-avatar" src="assets/biometrimss-avatar-icon-v3.png" alt="Avatar de ABITIMSS" width="1136" height="1360" fetchpriority="high">
 </div>
-<img class="home-sleep-scene" src="https://abitimss.abisaij030.chatgpt.site/assets/abitimss-zombie-madrugada-v1.png" alt="Avatar zombi de ABITIMSS descansando en su sleeping bag debajo del escritorio de enfermería" width="1536" height="1024">
+<img class="home-sleep-scene" src="assets/abitimss-zombie-madrugada-v1.png" alt="Avatar zombi de ABITIMSS descansando en su sleeping bag debajo del escritorio de enfermería" width="1536" height="1024">
 </div>
 <div class="home-utilities" aria-label="Personalización y ayuda">
 <button type="button" data-window="area-window" aria-haspopup="dialog">Mi área</button>
@@ -150,7 +140,7 @@ body.abitimss-listo>*{visibility:visible}
 </div>
 </div>
 <div class="install-card" id="install-card" hidden>
-<img src="icon-192.png" alt="Icono oficial de ABITIMSS">
+<img src="assets/abitimss-icon-192.png" alt="Icono de ABITIMSS">
 <div><strong>Instala ABITIMSS</strong><span>Acceso con su icono desde tu pantalla de inicio y herramientas disponibles sin conexión.</span></div>
 <button class="button button-secondary" type="button" id="install-app">Instalar app</button>
 <p id="install-status" role="status" aria-live="polite"></p>
@@ -227,7 +217,7 @@ body.abitimss-listo>*{visibility:visible}
 <h2 id="title-calc">🧮 Calculadora básica</h2>
 <p>Suma, resta, multiplica, divide y calcula porcentajes durante tu guardia.</p>
 </div>
-<img class="calculator-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/abitimss-zombie-calculadora-octubre-v1.png" alt="Avatar de ABITIMSS sosteniendo una calculadora gigante">
+<img class="calculator-avatar" src="assets/abitimss-zombie-calculadora-octubre-v1.png" alt="Avatar de ABITIMSS sosteniendo una calculadora gigante">
 </div>
 <div class="basic-calculator" aria-label="Calculadora básica">
 <div class="calculator-screen" aria-live="polite" aria-atomic="true">
@@ -261,7 +251,7 @@ body.abitimss-listo>*{visibility:visible}
 </section>
 <section id="care" class="tool ai-module" hidden aria-labelledby="title-care">
 <div class="care-guide">
-<img class="care-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Tu avatar de ABITIMSS">
+<img class="care-avatar" src="assets/biometrimss-avatar-icon-v3.png" alt="Tu avatar de ABITIMSS">
 <div>
 <p class="eyebrow">NANDA · NOC · NIC</p>
 <h2 id="title-care">PAE · Plan de cuidados</h2>
@@ -305,7 +295,7 @@ body.abitimss-listo>*{visibility:visible}
 </section>
 <section id="notes" class="tool ai-module" hidden aria-labelledby="title-notes">
 <div class="care-guide">
-<img class="care-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Tu avatar de ABITIMSS">
+<img class="care-avatar" src="assets/biometrimss-avatar-icon-v3.png" alt="Tu avatar de ABITIMSS">
 <div>
 <p class="eyebrow">Informe para consulta</p>
 <h2 id="title-notes">Notas de enfermería</h2>
@@ -342,7 +332,7 @@ body.abitimss-listo>*{visibility:visible}
 </section>
 <section id="priority" class="tool ai-module" hidden aria-labelledby="title-priority">
 <div class="care-guide">
-<img class="care-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Tu avatar de ABITIMSS">
+<img class="care-avatar" src="assets/biometrimss-avatar-icon-v3.png" alt="Tu avatar de ABITIMSS">
 <div>
 <p class="eyebrow">Camas · Estado actual · Vigilancia</p>
 <h2 id="title-priority">Priorizar pacientes</h2>
@@ -431,7 +421,7 @@ body.abitimss-listo>*{visibility:visible}
 <h2 id="title-imc">⚖️ IMC real</h2>
 <p>Calcula el índice de masa corporal con peso y estatura. El resultado es orientativo y debe interpretarse dentro del contexto clínico.</p>
 </div>
-<img id="calculator-avatar" src="https://abitimss.abisaij030.chatgpt.site/assets/biometrimss-avatar-icon-v3.png" alt="Avatar de ABITIMSS sosteniendo una calculadora gigante">
+<img id="calculator-avatar" src="assets/biometrimss-avatar-icon-v3.png" alt="Avatar de ABITIMSS sosteniendo una calculadora gigante">
 </div>
 <div class="fields">
 <label for="imc_peso">Peso actual (kg)<input id="imc_peso" type="number" inputmode="decimal" placeholder="70" min="1" max="500" step="0.1"></label>
@@ -810,20 +800,18 @@ body.abitimss-listo>*{visibility:visible}
 <script src="areas.js?v=release28"></script>
 <dialog id="nickname-gate" aria-label="Bienvenida a ABITIMSS">
 <div class="intro-stage">
-<video id="intro-video" autoplay playsinline preload="auto" poster="assets/abitimss-intro-final-diciembre.jpg" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" aria-label="Video de bienvenida de ABITIMSS con audio" src="assets/abitimss-intro-bienvenida-diciembre.mp4"></video>
-<img class="intro-poster" id="intro-poster" src="assets/abitimss-intro-final-diciembre.jpg" alt="Bienvenido(a). Selecciona tu nick para comenzar." width="464" height="688" hidden>
+<video id="intro-video" autoplay playsinline preload="auto" poster="assets/abitimss-first-frame-beta11.jpg" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" aria-label="Video de bienvenida de ABITIMSS con audio" src="assets/abitimss-intro-bienvenida-beta11.mp4"></video>
+<img class="intro-poster" id="intro-poster" src="assets/abitimss-final-frame-beta11.jpg" alt="Bienvenido(a). Selecciona tu nick para comenzar." width="464" height="688" hidden>
 <button type="button" id="intro-start" class="intro-start" aria-label="Reproducir intro" hidden></button>
 <form id="intro-name-form" hidden>
 <label class="intro-screenreader" for="intro-nickname">Elige tu nickname</label>
 <input id="intro-nickname" placeholder="Tu nick…" name="nickname" maxlength="28" required autocomplete="nickname" enterkeyhint="go" aria-describedby="intro-name-status">
-<button id="intro-continue" type="submit" style="background:#071a3a!important;color:#ffe9b8!important;padding:14px!important;width:100%!important;border-radius:14px!important;font-size:18px!important;font-weight:700!important;display:block!important" aria-label="Comenzar ABITIMSS">Comenzar</button>
+<button id="intro-continue" type="submit" aria-label="Comenzar ABITIMSS">Comenzar</button>
 <p id="intro-name-status" role="status" aria-live="polite"></p>
 </form>
 </div>
 </dialog>
-
-<script src="assets-diciembre.js?v=portal14"></script>
-<script src="ano-nuevo.js?v=portal14">
+<script src="welcome.js?v=release28">
 </script>
 <script src="external-tools.js">
 </script>
@@ -839,5 +827,5 @@ body.abitimss-listo>*{visibility:visible}
 <script src="offline.js?v=release28">
 </script>
 <script src="usage.js?v=rating2" data-app="ABITIMSS"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72a983d0f8c154d',t:'MTc5ODczMzg0OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72a983d0f8c154d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script src="assets-diciembre.js?v=oficial1"></script><script src="ano-nuevo.js?v=oficial1"></script></body>
 </html>
