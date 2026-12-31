@@ -35,3 +35,5 @@ section,.card{background:rgba(255,255,255,.96)!important;border:1px solid #e2e7f
 #intro-name-form{position:absolute!important;left:50%!important;right:auto!important;bottom:24px!important;transform:translateX(-50%)!important;margin:0!important}
 #intro-continue{background:linear-gradient(115deg,#071a3a,#123a75)!important;color:#ffe9b8!important}
 .intro-stage>video{object-position:center top!important}
+#intro-name-form{position:fixed!important;left:50vw!important;transform:translateX(-50%)!important}
+.intro-poster{opacity:1!important;filter:none!important}
