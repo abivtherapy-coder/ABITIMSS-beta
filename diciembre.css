@@ -325,3 +325,9 @@ main{display:block!important;opacity:1!important}
 .intro-stage>.intro-poster,.intro-stage>video{object-fit:contain!important;width:100%!important;height:100%!important}
 #nickname-gate{overflow:hidden!important}
 .intro-stage{height:100dvh!important;max-height:100dvh!important}
+.home-welcome{display:block!important;padding:20px!important}
+.home-welcome>*{max-width:100%!important;width:auto!important}
+.home-welcome h1,.home-welcome p{word-break:normal!important;white-space:normal!important}
+.home-welcome img{max-width:220px!important;width:60%!important;height:auto!important;margin:12px auto!important;display:block!important}
+#month-name{font-size:0!important}
+#month-name::after{content:"Año Nuevo 🎆";font-size:22px}
