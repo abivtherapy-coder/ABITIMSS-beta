@@ -321,3 +321,5 @@ body>*{visibility:visible!important}
 main,.topbar,nav{position:relative;z-index:2}
 #home{display:block!important;opacity:1!important;visibility:visible!important}
 main{display:block!important;opacity:1!important}
+.intro-stage{width:min(100vw,56.25dvh)!important;aspect-ratio:9/16!important;margin:0 auto!important}
+.intro-stage>.intro-poster,.intro-stage>video{object-fit:contain!important;width:100%!important;height:100%!important}
