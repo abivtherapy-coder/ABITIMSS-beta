@@ -27,3 +27,7 @@ section,.card{background:rgba(255,255,255,.96)!important;border:1px solid #e2e7f
 #intro-name-form{background:rgba(255,255,255,.97)!important;border:0!important;border-radius:22px!important;box-shadow:0 10px 30px rgba(2,10,30,.35)}
 #intro-nickname{border:2px solid #123a75!important;color:#071a3a!important}
 #intro-continue{background:linear-gradient(115deg,#071a3a,#123a75)!important;color:#ffe9b8!important;border:2px solid #d9b45c!important}
+/* Intro pantalla completa */
+#nickname-gate{background:#071a3a!important}
+.intro-stage{width:100vw!important;height:100dvh!important;border:0!important;border-radius:0!important}
+.intro-stage>video,.intro-stage>.intro-poster{object-fit:cover!important;width:100vw!important;height:100dvh!important}
