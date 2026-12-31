@@ -315,3 +315,7 @@ html[data-season="diciembre"] .home-welcome{
 html[data-season="diciembre"] main{color:#1d2f47!important;position:relative;z-index:1}
 html[data-season="diciembre"] .card,html[data-season="diciembre"] section{
   background:rgba(255,255,255,.92)!important;color:#1d2f47!important;border-radius:18px}
+body>*{visibility:visible!important}
+#nickname-gate{z-index:50}
+.intro-stage>.intro-poster{object-fit:contain!important;background:#071a3a}
+main,.topbar,nav{position:relative;z-index:2}
