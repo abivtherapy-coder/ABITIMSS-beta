@@ -334,3 +334,6 @@ main{display:block!important;opacity:1!important}
 .duende-primer-plano,.home-sleep-scene{display:none!important}
 .home-welcome{background:linear-gradient(115deg,#050f26,#123a75)!important;color:#fff!important}
 .home-welcome h1,.home-welcome p{color:#fff!important;position:relative;z-index:3}
+.home-welcome-body{display:block!important}
+.home-avatar{display:none!important}
+.home-description{color:#ffe9b8!important}

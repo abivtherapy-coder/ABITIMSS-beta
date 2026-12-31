@@ -85,7 +85,7 @@
   const greeting = document.getElementById('home-greeting');
   const message = document.getElementById('home-guard-message');
   const season = document.getElementById('portal-theme');
-  if (season) season.textContent = '🎄 ¡Feliz Navidad!';
+  if (season) season.textContent = '🎆 ¡Feliz Año Nuevo!';
   let sleepTimer;
   const applyGreeting = () => {
     const hour = Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Mexico_City', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
@@ -148,4 +148,4 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
 })();
-document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&e.textContent.includes('Feliz Navidad'))e.textContent=e.textContent.replace('🎄 ¡Feliz Navidad!','🎆 ¡Feliz Año Nuevo!').replace('Feliz Navidad','Feliz Año Nuevo')});
+document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&e.textContent.includes('Feliz Navidad'))e.textContent=e.textContent.replace('🎆 ¡Feliz Año Nuevo!','🎆 ¡Feliz Año Nuevo!').replace('Feliz Navidad','Feliz Año Nuevo')});
