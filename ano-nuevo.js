@@ -27,3 +27,4 @@ document.body.classList.add('abitimss-listo');
   const v=document.getElementById('intro-video');
   if (v) { v.muted=true; v.play().catch(()=>{}); }
 })();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
