@@ -29,3 +29,4 @@ document.body.classList.add('abitimss-listo');
 })();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
+document.querySelectorAll('img[src^="assets/"]').forEach(i=>i.src='https://abitimss.abisaij030.chatgpt.site/'+i.getAttribute('src'));
