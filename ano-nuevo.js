@@ -10,3 +10,4 @@
   if (sleep && A.sleep) sleep.src = A.sleep;
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));
 })();
+document.body.classList.add('abitimss-listo');
