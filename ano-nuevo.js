@@ -11,3 +11,14 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));
 })();
 document.body.classList.add('abitimss-listo');
+(() => {
+  const v=document.getElementById('intro-video'), p=document.getElementById('intro-poster'),
+        form=document.getElementById('intro-name-form'), gate=document.getElementById('nickname-gate');
+  if (form) form.hidden = true;
+  const showPortal=()=>{ if(v)v.hidden=true; if(p)p.hidden=false; if(form)form.hidden=false; };
+  if (v) { v.addEventListener('ended',showPortal); setTimeout(showPortal,12000); }
+  if (form) form.addEventListener('submit',e=>{e.preventDefault();
+    const nick=document.getElementById('intro-nickname').value.trim()||'Prueba';
+    localStorage.setItem('abitimss:nickname',nick);
+    if(gate&&gate.open)gate.close(); location.hash='#home';});
+})();
