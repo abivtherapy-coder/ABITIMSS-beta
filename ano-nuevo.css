@@ -21,3 +21,9 @@ main h2,main h3{color:#071a3a!important}
 section,.card{background:rgba(255,255,255,.96)!important;border:1px solid #e2e7f0!important;box-shadow:0 6px 18px rgba(90,65,10,.18)}
 #intro-name-form{background:rgba(7,26,58,.92)!important;border:2px solid #d9b45c!important;border-radius:22px!important;padding:18px!important}
 #intro-continue{background:linear-gradient(115deg,#d9b45c,#ffe9b8)!important;color:#071a3a!important}
+/* Portal rediseñado */
+#nickname-gate{background:linear-gradient(180deg,#f6dd96,#d9b45c)!important}
+.intro-stage{background:#071a3a!important;border:3px solid #d9b45c!important;border-radius:28px!important;box-shadow:0 18px 50px rgba(2,10,30,.5);overflow:hidden!important}
+#intro-name-form{background:rgba(255,255,255,.97)!important;border:0!important;border-radius:22px!important;box-shadow:0 10px 30px rgba(2,10,30,.35)}
+#intro-nickname{border:2px solid #123a75!important;color:#071a3a!important}
+#intro-continue{background:linear-gradient(115deg,#071a3a,#123a75)!important;color:#ffe9b8!important;border:2px solid #d9b45c!important}
