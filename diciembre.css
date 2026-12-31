@@ -319,3 +319,5 @@ body>*{visibility:visible!important}
 #nickname-gate{z-index:50}
 .intro-stage>.intro-poster{object-fit:contain!important;background:#071a3a}
 main,.topbar,nav{position:relative;z-index:2}
+#home{display:block!important;opacity:1!important;visibility:visible!important}
+main{display:block!important;opacity:1!important}
