@@ -134,3 +134,17 @@
     document.body.appendChild(snow);
   }
 })();
+
+// Automático total: video Año Nuevo al abrir, portal al terminar
+(() => {
+  const v = document.getElementById('intro-video');
+  const b = document.getElementById('intro-start');
+  if (b) { b.hidden = true; b.style.display = 'none'; }
+  if (v) {
+    v.muted = true; v.autoplay = true;
+    const play = () => v.play().catch(() => {});
+    play(); setTimeout(play, 500); setTimeout(play, 1500);
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
+})();
