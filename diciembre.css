@@ -298,3 +298,17 @@ html[data-season="diciembre"] .home-welcome.is-sleeping .duende-primer-plano{opa
   75%{transform:translateY(-12px) rotate(2.5deg)}}
 html[data-season="diciembre"] .home-sleep-scene{display:none}
 html[data-season="diciembre"] .home-welcome.is-sleeping .home-sleep-scene{display:block}
+
+/* Estilo BiometrIMSS enero 2027 copiado: dorado todas las pantallas */
+html[data-season="diciembre"] body{
+  background:radial-gradient(circle at 82% -6%,rgba(255,250,224,.85),transparent 48%),
+  linear-gradient(180deg,#f6dd96 0%,#e8c66e 34%,#d9b45c 62%,#c39a3e 100%)!important;
+  background-attachment:fixed!important;color:#1d2f47!important}
+html[data-season="diciembre"] .topbar{
+  background:linear-gradient(115deg,#050f26 0%,#0a2148 55%,#123a75 100%)!important;
+  border-bottom:2px solid rgba(217,180,92,.75)!important;border-radius:0 0 22px 22px!important}
+html[data-season="diciembre"] main h2,html[data-season="diciembre"] main h3,
+html[data-season="diciembre"] .biometrimss-access{color:#071a3a!important;text-shadow:none!important}
+html[data-season="diciembre"] .home-welcome{
+  background:linear-gradient(115deg,#050f26,#123a75)!important;
+  border:2px solid #d9b45c!important}
