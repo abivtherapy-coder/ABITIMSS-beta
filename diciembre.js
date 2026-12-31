@@ -148,3 +148,4 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
 })();
+document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&e.textContent.includes('Feliz Navidad'))e.textContent=e.textContent.replace('🎄 ¡Feliz Navidad!','🎆 ¡Feliz Año Nuevo!').replace('Feliz Navidad','Feliz Año Nuevo')});

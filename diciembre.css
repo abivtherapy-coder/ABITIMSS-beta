@@ -331,3 +331,6 @@ main{display:block!important;opacity:1!important}
 .home-welcome img{max-width:220px!important;width:60%!important;height:auto!important;margin:12px auto!important;display:block!important}
 #month-name{font-size:0!important}
 #month-name::after{content:"Año Nuevo 🎆";font-size:22px}
+.duende-primer-plano,.home-sleep-scene{display:none!important}
+.home-welcome{background:linear-gradient(115deg,#050f26,#123a75)!important;color:#fff!important}
+.home-welcome h1,.home-welcome p{color:#fff!important;position:relative;z-index:3}
