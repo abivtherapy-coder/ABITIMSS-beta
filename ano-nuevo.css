@@ -11,3 +11,6 @@ section,.card{background:rgba(255,255,255,.94)!important;color:#1d2f47!important
 .intro-stage>video,.intro-stage>.intro-poster{object-fit:contain!important;width:100%!important;height:100%!important}
 #intro-start{display:none!important}
 body>*{visibility:visible!important}
+#intro-name-form{position:fixed!important;left:50%!important;bottom:28px!important;transform:translateX(-50%)!important;width:min(82vw,300px)!important;z-index:10000!important;display:block!important}
+#intro-nickname{width:100%!important;padding:14px!important;border-radius:14px!important;border:2px solid #d9b45c!important;font-size:18px!important;text-align:center!important}
+#intro-continue{width:100%!important;margin-top:10px!important;padding:14px!important;border-radius:14px!important;background:#c0392b!important;color:#fff!important;font-size:18px!important;font-weight:700!important;border:0!important;display:block!important;visibility:visible!important;opacity:1!important}
