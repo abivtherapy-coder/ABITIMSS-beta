@@ -312,3 +312,6 @@ html[data-season="diciembre"] .biometrimss-access{color:#071a3a!important;text-s
 html[data-season="diciembre"] .home-welcome{
   background:linear-gradient(115deg,#050f26,#123a75)!important;
   border:2px solid #d9b45c!important}
+html[data-season="diciembre"] main{color:#1d2f47!important;position:relative;z-index:1}
+html[data-season="diciembre"] .card,html[data-season="diciembre"] section{
+  background:rgba(255,255,255,.92)!important;color:#1d2f47!important;border-radius:18px}
