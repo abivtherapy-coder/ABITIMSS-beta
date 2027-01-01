@@ -44,3 +44,5 @@ section,.card{background:rgba(255,255,255,.96)!important;border:1px solid #e2e7f
 #nickname-gate{background:#071a3a!important}
 #nickname-gate::backdrop{background:#071a3a!important}
 #intro-name-form{top:auto!important;height:auto!important;inset:auto auto 24px 50vw!important}
+#intro-nickname{color:#071a3a!important;background:#fff!important}
+#intro-name-form{bottom:40px!important}
